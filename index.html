@@ -575,8 +575,8 @@ if (flyerFileInput && flyerUrlInput) {
   flyerFileInput.addEventListener('change', async (e) => {
     const file = e.target.files?.[0];
     if (!file) return;
-    if (file.size > 2 * 1024 * 1024) {
-      alert('Please choose an image under 2 MB.');
+    if (file.size > 10 * 1024 * 1024) {
+      alert('Please choose an image under 10 MB.');
       flyerFileInput.value = '';
       return;
     }
@@ -586,28 +586,35 @@ if (flyerFileInput && flyerUrlInput) {
 
     const ext = file.name.split('.').pop().toLowerCase().replace(/[^a-z0-9]/g, '') || 'png';
     const fileName = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
-    const uploadEndpoint = `https://supabase.co{fileName}`;
+    const baseStorageUrl = ['https://', 'xqqoymwsamdfpozuphze', '.supabase.co/storage/v1/object'].join('');
+    const uploadEndpoint = `${baseStorageUrl}/flyers/${fileName}`;
+    const sbKey = 'sb_publishable_bRg7a-ztOlrzD_DbcJp4Nw_WoD2PDJ9';
+
+    const headers = {
+      'apikey': sbKey,
+      'Content-Type': file.type,
+      'x-upsert': 'true'
+    };
+    if (sbKey.startsWith('eyJ')) {
+      headers['Authorization'] = `Bearer ${sbKey}`;
+    }
 
     try {
-      const anonKey = typeof SUPABASE_ANON_KEY !== 'undefined' ? SUPABASE_ANON_KEY : '';
-
       const res = await fetch(uploadEndpoint, {
         method: 'POST',
-        headers: {
-          'Authorization': `Bearer ${anonKey}`,
-          'apikey': anonKey,
-          'Content-Type': file.type,
-          'x-upsert': 'true'
-        },
+        headers,
         body: file
       });
 
-      if (!res.ok) throw new Error('Upload failed');
+      if (!res.ok) {
+        const errData = await res.json().catch(() => ({}));
+        throw new Error(errData.message || `HTTP ${res.status}`);
+      }
 
-      flyerUrlInput.value = `https://supabase.co{fileName}`;
+      flyerUrlInput.value = `${baseStorageUrl}/public/flyers/${fileName}`;
       flyerStatus.textContent = '✓ Image uploaded and ready to blast!';
     } catch (err) {
-      flyerStatus.textContent = 'Upload failed—please try a smaller image or paste a direct link.';
+      flyerStatus.textContent = `Upload failed: ${err.message}`;
     }
   });
 }
