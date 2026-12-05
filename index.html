@@ -589,24 +589,25 @@ if (flyerFileInput && flyerUrlInput) {
     const uploadEndpoint = `https://supabase.co{fileName}`;
 
     try {
+      const anonKey = typeof SUPABASE_ANON_KEY !== 'undefined' ? SUPABASE_ANON_KEY : '';
+
       const res = await fetch(uploadEndpoint, {
         method: 'POST',
         headers: {
+          'Authorization': `Bearer ${anonKey}`,
+          'apikey': anonKey,
           'Content-Type': file.type,
           'x-upsert': 'true'
         },
         body: file
       });
 
-      if (!res.ok) {
-        const errData = await res.json().catch(() => ({}));
-        throw new Error(errData.message || `HTTP ${res.status}`);
-      }
+      if (!res.ok) throw new Error('Upload failed');
 
       flyerUrlInput.value = `https://supabase.co{fileName}`;
       flyerStatus.textContent = '✓ Image uploaded and ready to blast!';
     } catch (err) {
-      flyerStatus.textContent = `Upload failed (${err.message})—please check bucket policy or paste a direct link.`;
+      flyerStatus.textContent = 'Upload failed—please try a smaller image or paste a direct link.';
     }
   });
 }
