@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="en" class="bg-[#FFFC00]">
 <head>
-  <meta name="google-site-verification" content="RUl7rtBlYCV0kzdCwJJfeJ8ueKSg_NOVlK5Mqzm43T4" />
+  <meta name="google-site-verification" content="RUI7rtBlYCV0kzdCwJJfeJ8ueKSg_NOVIK5Mqzm43T4" />
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Snapmail – 5-Second Micro-Waitlist &amp; Launch Alerts for Builders</title>
+  <title>Snapmail - 5-Second Micro-Waitlist &amp; Launch Alerts for Builders</title>
   <meta name="description" content="Launch a live waitlist #tag and QR code in 5 seconds. Zero login, zero DNS setup, free launch blasts, and instant Primary inbox updates for solo builders at snapmail.live.">
   <meta property="og:site_name" content="Snapmail">
   <meta name="application-name" content="Snapmail">
@@ -21,7 +21,7 @@
   <!-- Open Graph / Social Link Preview -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://snapmail.live/">
-  <meta property="og:title" content="Snapmail – Launch a Live Waitlist #Tag in 5 Seconds">
+  <meta property="og:title" content="Snapmail - Launch a Live Waitlist #Tag in 5 Seconds">
   <meta property="og:description" content="Zero login, zero DNS setup, zero Mailchimp bloat. Claim your #tag, share your waitlist link or QR code, and blast launch updates straight to Primary inboxes.">
   <!-- Favicon matching the Snapmail envelope logo -->
   <link rel="icon" type="image/png" href="/favicon.png">
@@ -91,7 +91,7 @@
             <label for="sub-pin" class="mb-1.5 block text-xs font-extrabold uppercase tracking-wider text-black">
               Creator PIN <span class="font-semibold normal-case text-neutral-500">(optional, 4 digits to lock new tag)</span>
             </label>
-            <input id="sub-pin" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="e.g. 1234"
+            <input id="sub-pin" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="exg. 1234"
               class="hard-input w-full rounded-xl bg-white px-3.5 py-2.5 font-medium text-black placeholder-neutral-400 outline-none transition focus:bg-[#FFFFE0] focus:ring-2 focus:ring-black/20">
           </div>
           <button type="submit"
@@ -282,10 +282,10 @@
       </div>
     </section>
 
-    <footer class="mt-12 space-y-1.5 text-xs font-semibold text-black/80">
-      <p><a href="/blog/" class="underline font-bold">Guides &amp; Blog</a></p>
-      <p>© 2026 Snapmail. All rights reserved. Built for solo builders, creators, and indie projects.</p>
-      <p>Disclaimer: Snapmail is a community-driven waitlist and broadcast tool. Please respect subscriber inboxes and follow anti-spam laws.</p>
+    <footer class="mt-12 space-y-2 text-center text-xs font-semibold text-black/80">
+      <p><a href="/blog/" class="underline font-bold">Privacy Guides &amp; Blog</a></p>
+      <p>&copy; 2026 Snapmail. All rights reserved. Built for private, self-destructing email messages.</p>
+      <p>Zero-trace protection: Messages are hard-deleted from our servers when the burn timer hits 00:00 or after 24 hours unopened.</p>
     </footer>
   </main>
 
@@ -446,7 +446,7 @@
         locationKey: document.getElementById('sub-key').value,
         pin: document.getElementById('sub-pin').value,
       }),
-      'Joining…',
+      'Joining...',
       () => {
         updateShareKit(document.getElementById('sub-key').value);
         document.getElementById('sub-email').value = '';
@@ -465,7 +465,7 @@
         ctaUrl: document.getElementById('bc-cta-url').value,
         safetyAgreed: document.getElementById('bc-safety').checked,
       }),
-      'Sending Blast…',
+      'Sending Blast...',
       () => {
         document.getElementById('bc-desc').value = '';
         document.getElementById('bc-image').value = '';
@@ -499,7 +499,7 @@
         btn.addEventListener('click', async () => {
           const targetEmail = btn.getAttribute('data-remove-email');
           btn.disabled = true;
-          btn.textContent = '…';
+          btn.textContent = '...';
           try {
             await post(API_BASE, {
               action: 'remove-subscriber',
@@ -524,7 +524,7 @@
         locationKey: document.getElementById('mg-key').value,
         pin: document.getElementById('mg-pin').value,
       }),
-      'Checking…',
+      'Checking...',
       (data) => {
         const upsellBox = document.getElementById('pro-upsell-box');
         const proDash = document.getElementById('pro-dashboard');
