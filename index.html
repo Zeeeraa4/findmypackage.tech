@@ -64,21 +64,77 @@
         Snapchat for email. Send disappearing messages straight to any inbox—or claim a #tag in 5 seconds with zero login.
       </p>
       <div class="mt-4 flex flex-wrap gap-2">
-        <span class="rounded-full border-2 border-black bg-white px-3 py-1 text-xs font-extrabold uppercase tracking-wide">Instant 1-on-1 Send</span>
+        <span class="rounded-full border-2 border-black bg-white px-3 py-1 text-xs font-extrabold uppercase tracking-wide">15s Self-Destruct Viewer</span>
         <span class="rounded-full border-2 border-black bg-white px-3 py-1 text-xs font-extrabold uppercase tracking-wide">Zero Login or Setup</span>
         <span class="rounded-full border-2 border-black bg-white px-3 py-1 text-xs font-extrabold uppercase tracking-wide">Zero-Trace Delivery</span>
       </div>
     </header>
 
-    <div class="grid gap-8 md:grid-cols-2">
+    <!-- 15-Second Ephemeral Message Viewer (Shown when ?msg=<uuid> is opened) -->
+    <section id="ephemeral-viewer" class="hard-card mb-8 hidden rounded-2xl bg-white p-6 sm:p-8">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b-[3px] border-black pb-4">
+        <div class="flex items-center gap-2">
+          <span class="rounded-md bg-black px-2.5 py-1 text-xs font-black uppercase tracking-wider text-[#FFFC00]">SNAPMAIL • 15S VIEW</span>
+          <span id="eph-badge" class="rounded-full border-2 border-black bg-[#FFFC00] px-3 py-0.5 text-xs font-extrabold uppercase">🔒 Zero-Trace Message</span>
+        </div>
+        <div id="eph-timer-pill" class="inline-flex items-center gap-1.5 rounded-full border-[3px] border-black bg-[#FFFC00] px-3.5 py-1 text-sm font-black uppercase tracking-wider text-black">
+          <span>⏳</span>
+          <span id="eph-seconds">15s</span>
+        </div>
+      </div>
+
+      <!-- Progress bar -->
+      <div class="mt-4 h-2.5 w-full overflow-hidden rounded-full border-2 border-black bg-neutral-200">
+        <div id="eph-progress" class="h-full bg-black transition-all duration-1000 ease-linear" style="width: 100%;"></div>
+      </div>
+
+      <!-- Loading state -->
+      <div id="eph-loading" class="py-10 text-center">
+        <p class="font-brand text-2xl font-bold uppercase tracking-tight text-black">Decrypting Self-Destructing Message…</p>
+        <p class="mt-1 text-xs font-semibold text-neutral-600">This message will be permanently wiped from our servers once opened.</p>
+      </div>
+
+      <!-- Active Message Content -->
+      <div id="eph-content" class="mt-5 hidden space-y-4">
+        <p id="eph-sender" class="text-xs font-extrabold uppercase tracking-wider text-neutral-600">Sent via Snapmail</p>
+        <div id="eph-image-wrap" class="hidden overflow-hidden rounded-xl border-[3px] border-black bg-neutral-100">
+          <img id="eph-image" src="" alt="Disappearing attachment" class="max-h-80 w-full object-cover">
+        </div>
+        <div id="eph-body" class="whitespace-pre-line rounded-xl border-[3px] border-black bg-[#FFFFE0] p-4 text-base font-semibold leading-relaxed text-black sm:text-lg"></div>
+        <div id="eph-cta-wrap" class="hidden pt-1">
+          <a id="eph-cta-btn" href="#" target="_blank" rel="noopener noreferrer"
+            class="font-brand inline-block rounded-full border-[3px] border-black bg-black px-6 py-2.5 text-base font-bold uppercase tracking-wider text-[#FFFC00] transition hover:bg-neutral-800">
+            Open Link →
+          </a>
+        </div>
+        <p class="text-xs font-bold text-neutral-600">⚠️ Warning: Switching tabs or letting the 15-second timer hit 0 will permanently destroy this message.</p>
+      </div>
+
+      <!-- Destroyed / Expired State -->
+      <div id="eph-destroyed" class="hidden py-8 text-center">
+        <div class="mx-auto inline-flex h-14 w-14 items-center justify-center rounded-full border-[3px] border-black bg-[#FFFC00] text-2xl">
+          💥
+        </div>
+        <h2 id="eph-destroyed-title" class="font-brand mt-4 text-3xl font-bold uppercase tracking-tight text-black">Message Destroyed</h2>
+        <p id="eph-destroyed-sub" class="mx-auto mt-2 max-w-md text-sm font-semibold text-neutral-700">
+          This message has self-destructed and has been permanently wiped from Snapmail's servers. Zero trace remains.
+        </p>
+        <a href="https://snapmail.live"
+          class="font-brand mt-6 inline-block rounded-full border-[3px] border-black bg-black px-6 py-3 text-base font-bold uppercase tracking-wider text-[#FFFC00] transition hover:bg-neutral-800">
+          Send a Disappearing Message →
+        </a>
+      </div>
+    </section>
+
+    <div id="main-cards-grid" class="grid gap-8 md:grid-cols-2">
       <!-- Card 1: broadcast / direct send (placed first for instant visitor action) -->
       <section class="hard-card rounded-2xl bg-white p-6 sm:p-7">
         <h2 class="font-brand text-2xl font-bold uppercase tracking-tight text-black">Send Disappearing Message</h2>
-        <p class="mt-1 text-sm font-medium text-neutral-700">Send directly to any email right now—or broadcast to a #tag group.</p>
+        <p class="mt-1 text-sm font-medium text-neutral-700">Send a 15-second self-destructing message to any email—or broadcast to a #tag group.</p>
         <form id="broadcast-form" class="mt-6 space-y-4" novalidate>
           <div>
             <label for="bc-to-email" class="mb-1.5 block text-xs font-extrabold uppercase tracking-wider text-black">
-              Recipient Email <span class="font-semibold normal-case text-neutral-500">(instant 1-on-1, no tag join needed)</span>
+              Recipient Email <span class="font-semibold normal-case text-neutral-500">(15s self-destruct link, no tag needed)</span>
             </label>
             <input id="bc-to-email" type="email" autocomplete="email" placeholder="friend@example.com"
               class="hard-input w-full rounded-xl bg-white px-3.5 py-2.5 font-medium text-black placeholder-neutral-400 outline-none transition focus:bg-[#FFFFE0] focus:ring-2 focus:ring-black/20">
@@ -111,10 +167,9 @@
             <label for="bc-desc" class="mb-1.5 block text-xs font-extrabold uppercase tracking-wider text-black">
               Private Message <span class="font-semibold normal-case text-neutral-500">(use **bold** for codes or highlights)</span>
             </label>
-            <textarea id="bc-desc" rows="3" maxlength="500" placeholder="Heads up! Here is the private code **VIP50**—save it before it's gone."
+            <textarea id="bc-desc" rows="3" maxlength="500" placeholder="Heads up! Here is the private code **VIP50**—save it before the 15s timer runs out."
               class="hard-input w-full resize-none rounded-xl bg-white px-3.5 py-2.5 font-medium text-black placeholder-neutral-400 outline-none transition focus:bg-[#FFFFE0] focus:ring-2 focus:ring-black/20"></textarea>
           </div>
-
           <!-- Collapsible Marketing Extras: Flyer Image & CTA Button -->
           <details class="rounded-xl border-2 border-black bg-[#F9F9F6] p-3">
             <summary class="cursor-pointer text-xs font-extrabold uppercase tracking-wider text-black">
@@ -151,14 +206,13 @@
               </div>
             </div>
           </details>
-
           <label class="flex items-start gap-2.5 text-xs font-medium text-neutral-700 cursor-pointer">
             <input id="bc-safety" type="checkbox" required class="mt-0.5 h-4 w-4 rounded border-2 border-black accent-black">
             <span>I confirm this message is legitimate, contains <strong>no</strong> spam or deceptive links, and is meant for the recipient(s).</span>
           </label>
           <button type="submit"
             class="font-brand w-full rounded-full border-[3px] border-black bg-black px-4 py-3 text-lg font-bold uppercase tracking-wider text-[#FFFC00] transition hover:bg-neutral-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50">
-            Send Zero-Trace Message →
+            Send Disappearing Message →
           </button>
           <p id="broadcast-status" role="status" aria-live="polite" class="min-h-[1.25rem] text-sm font-bold"></p>
         </form>
@@ -184,7 +238,7 @@
             <label for="sub-pin" class="mb-1.5 block text-xs font-extrabold uppercase tracking-wider text-black">
               Creator PIN <span class="font-semibold normal-case text-neutral-500">(optional, 4 digits to lock new tag)</span>
             </label>
-            <input id="sub-pin" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="exg. 1234"
+            <input id="sub-pin" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="e.g. 1234"
               class="hard-input w-full rounded-xl bg-white px-3.5 py-2.5 font-medium text-black placeholder-neutral-400 outline-none transition focus:bg-[#FFFFE0] focus:ring-2 focus:ring-black/20">
           </div>
           <button type="submit"
@@ -193,7 +247,6 @@
           </button>
           <p id="subscribe-status" role="status" aria-live="polite" class="min-h-[1.25rem] text-sm font-bold"></p>
         </form>
-
         <!-- 1-Click Share Link & QR Code Box -->
         <div id="share-kit" class="mt-5 hidden rounded-xl border-[3px] border-black bg-[#FFFC00] p-4">
           <div class="flex items-center justify-between gap-2">
@@ -223,7 +276,7 @@
     </div>
 
     <!-- Card 3: Manage Tag & Pro Controls -->
-    <section class="hard-card mt-8 rounded-2xl bg-white p-6 sm:p-7">
+    <section id="manage-tag-card" class="hard-card mt-8 rounded-2xl bg-white p-6 sm:p-7">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div>
           <div class="inline-flex items-center gap-2">
@@ -233,7 +286,6 @@
           <p class="mt-1 text-sm font-medium text-neutral-700">Export your subscriber CSV, view live member counts, remove emails, and unlock unlimited white-label alert blasts.</p>
         </div>
       </div>
-
       <form id="manage-form" class="mt-5 grid gap-3 sm:grid-cols-3" novalidate>
         <input id="mg-key" type="text" required maxlength="64" placeholder="Your @tag name"
           class="hard-input w-full rounded-xl bg-white px-3.5 py-2.5 font-medium text-black placeholder-neutral-400 outline-none focus:bg-[#FFFFE0]">
@@ -285,7 +337,6 @@
             </button>
           </div>
         </div>
-
         <!-- Subscriber List -->
         <div>
           <p class="mb-2 text-xs font-extrabold uppercase tracking-wider text-black">Active Tag Members</p>
@@ -304,17 +355,14 @@
   <script>
     const API_BASE = 'https://xqqoymwsamdfpozuphze.supabase.co/functions/v1/api';
     const GUMROAD_PRODUCT_URL = 'https://snapmaillive.gumroad.com/l/wdgxvo?wanted=true';
-
     const subKeyInput = document.getElementById('sub-key');
     const bcKeyInput = document.getElementById('bc-key');
     const bcToEmailInput = document.getElementById('bc-to-email');
     const mgKeyInput = document.getElementById('mg-key');
-
     const shareKit = document.getElementById('share-kit');
     const shareTagBadge = document.getElementById('share-tag-badge');
     const shareUrlInput = document.getElementById('share-url-input');
     const qrContainer = document.getElementById('qr-container');
-
     let currentSubscribers = [];
     let activeProTag = '';
     let activeProPin = '';
@@ -328,6 +376,147 @@
         .slice(0, 64);
     }
 
+    function escapeHtmlClient(s) {
+      return String(s || '').replace(/[&<>"']/g, (c) => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[c]));
+    }
+
+    function formatEphemeralBody(raw) {
+      const escaped = escapeHtmlClient(raw);
+      const withBold = escaped.replace(
+        /\*\*(.+?)\*\*/g,
+        '<strong class="bg-[#FFFC00] px-1.5 py-0.5 rounded border border-black">$1</strong>'
+      );
+      return withBold.replace(
+        /(https?:\/\/[^\s<]+)/g,
+        '<a href="$1" target="_blank" rel="noopener noreferrer" class="underline font-extrabold text-black">$1</a>'
+      );
+    }
+
+    // Handle 15-Second Self-Destructing Message Viewer (?msg=...)
+    const urlParams = new URLSearchParams(window.location.search);
+    const msgId = (urlParams.get('msg') || '').trim();
+
+    if (msgId) {
+      const viewer = document.getElementById('ephemeral-viewer');
+      const mainGrid = document.getElementById('main-cards-grid');
+      const manageCard = document.getElementById('manage-tag-card');
+      const loadingEl = document.getElementById('eph-loading');
+      const contentEl = document.getElementById('eph-content');
+      const destroyedEl = document.getElementById('eph-destroyed');
+      const destroyedTitle = document.getElementById('eph-destroyed-title');
+      const destroyedSub = document.getElementById('eph-destroyed-sub');
+      const secondsEl = document.getElementById('eph-seconds');
+      const progressEl = document.getElementById('eph-progress');
+      const timerPill = document.getElementById('eph-timer-pill');
+
+      viewer.classList.remove('hidden');
+      if (mainGrid) mainGrid.classList.add('hidden');
+      if (manageCard) manageCard.classList.add('hidden');
+
+      let countdownInterval = null;
+      let isDestroyed = false;
+
+      function destroyMessageView(reasonTitle, reasonSub) {
+        if (isDestroyed) return;
+        isDestroyed = true;
+        if (countdownInterval) clearInterval(countdownInterval);
+        document.getElementById('eph-body').innerHTML = '';
+        document.getElementById('eph-image').src = '';
+        document.getElementById('eph-cta-btn').href = '#';
+        loadingEl.classList.add('hidden');
+        contentEl.classList.add('hidden');
+        secondsEl.textContent = '0s';
+        progressEl.style.width = '0%';
+        timerPill.classList.remove('bg-[#FFFC00]');
+        timerPill.classList.add('bg-red-600', 'text-white');
+        if (reasonTitle) destroyedTitle.textContent = reasonTitle;
+        if (reasonSub) destroyedSub.textContent = reasonSub;
+        destroyedEl.classList.remove('hidden');
+      }
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden && !contentEl.classList.contains('hidden')) {
+          destroyMessageView(
+            'Message Destroyed',
+            'You left the screen, so this 15-second message self-destructed immediately.'
+          );
+        }
+      });
+
+      (async () => {
+        try {
+          const res = await fetch(API_BASE, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ action: 'read_ephemeral', id: msgId }),
+          });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok || !data.ok) {
+            destroyMessageView(
+              'Already Destroyed',
+              data.error || 'This 15-second message has already been viewed or expired.'
+            );
+            return;
+          }
+
+          const badgeMap = {
+            urgent: '🚨 Urgent Private Alert',
+            jobs: '🔑 Access Code / Invite',
+            sticker: '📣 Private Update',
+            truck: '🔒 Zero-Trace Message',
+          };
+          document.getElementById('eph-badge').textContent = badgeMap[data.alertType] || '🔒 Zero-Trace Message';
+          document.getElementById('eph-sender').textContent = `Sent via ${data.senderLabel || 'Snapmail'} • Wiped from server`;
+
+          if (data.imageUrl) {
+            document.getElementById('eph-image').src = data.imageUrl;
+            document.getElementById('eph-image-wrap').classList.remove('hidden');
+          }
+
+          if (data.description) {
+            document.getElementById('eph-body').innerHTML = formatEphemeralBody(data.description);
+          } else {
+            document.getElementById('eph-body').textContent = '(No text message included)';
+          }
+
+          if (data.ctaLabel && data.ctaUrl) {
+            const ctaBtn = document.getElementById('eph-cta-btn');
+            ctaBtn.textContent = data.ctaLabel;
+            ctaBtn.href = data.ctaUrl;
+            document.getElementById('eph-cta-wrap').classList.remove('hidden');
+          }
+
+          loadingEl.classList.add('hidden');
+          contentEl.classList.remove('hidden');
+
+          let remaining = 15;
+          secondsEl.textContent = `${remaining}s`;
+          progressEl.style.width = '100%';
+
+          countdownInterval = setInterval(() => {
+            remaining -= 1;
+            if (remaining <= 0) {
+              destroyMessageView();
+              return;
+            }
+            secondsEl.textContent = `${remaining}s`;
+            progressEl.style.width = `${Math.round((remaining / 15) * 100)}%`;
+            if (remaining <= 5) {
+              timerPill.classList.remove('bg-[#FFFC00]');
+              timerPill.classList.add('bg-red-600', 'text-white');
+            }
+          }, 1000);
+        } catch (_) {
+          destroyMessageView(
+            'Unavailable',
+            'Could not load this self-destructing message. It may have already expired.'
+          );
+        }
+      })();
+    }
+
     function updateShareKit(rawTag) {
       const slug = normalizeTag(rawTag);
       if (!slug) {
@@ -338,7 +527,6 @@
       shareTagBadge.textContent = `@${slug}`;
       shareUrlInput.value = shareUrl;
       shareKit.classList.remove('hidden');
-
       qrContainer.innerHTML = '';
       if (typeof QRCode !== 'undefined') {
         new QRCode(qrContainer, {
@@ -364,7 +552,6 @@
     }
 
     // Auto-fill tag from URL (?tag=...)
-    const urlParams = new URLSearchParams(window.location.search);
     const initialTag = normalizeTag(urlParams.get('tag'));
     if (initialTag) {
       subKeyInput.value = initialTag;
@@ -494,12 +681,10 @@
       const listEl = document.getElementById('pro-subscriber-list');
       const countEl = document.getElementById('pro-follower-count');
       countEl.textContent = `${currentSubscribers.length} Member${currentSubscribers.length === 1 ? '' : 's'}`;
-
       if (!currentSubscribers.length) {
         listEl.innerHTML = '<p class="py-3 text-center text-xs font-semibold text-neutral-500">No tag members yet. Share your invite link to grow your list!</p>';
         return;
       }
-
       listEl.innerHTML = currentSubscribers.map((email) => `
         <div class="flex items-center justify-between gap-2 rounded-lg border border-neutral-200 px-2.5 py-1.5">
           <span class="truncate font-semibold text-black">${email}</span>
@@ -509,7 +694,6 @@
           </button>
         </div>
       `).join('');
-
       listEl.querySelectorAll('button[data-remove-email]').forEach((btn) => {
         btn.addEventListener('click', async () => {
           const targetEmail = btn.getAttribute('data-remove-email');
@@ -544,14 +728,12 @@
         const upsellBox = document.getElementById('pro-upsell-box');
         const proDash = document.getElementById('pro-dashboard');
         const tag = normalizeTag(document.getElementById('mg-key').value);
-
         if (!data.isPro) {
           proDash.classList.add('hidden');
           updateGumroadLink(tag);
           upsellBox.classList.remove('hidden');
           return;
         }
-
         upsellBox.classList.add('hidden');
         proDash.classList.remove('hidden');
         activeProTag = tag;
@@ -582,7 +764,6 @@
     const flyerFileInput = document.getElementById('bc-image-file');
     const flyerUrlInput = document.getElementById('bc-image');
     const flyerStatus = document.getElementById('bc-upload-status');
-
     if (flyerFileInput && flyerUrlInput) {
       flyerFileInput.addEventListener('change', async (e) => {
         const file = e.target.files?.[0];
@@ -618,7 +799,7 @@
             throw new Error(errData.message || `HTTP ${res.status}`);
           }
           flyerUrlInput.value = `${baseStorageUrl}/public/flyers/${fileName}`;
-          flyerStatus.textContent = '✓ Image uploaded and ready to blast!';
+          flyerStatus.textContent = '✓ Image uploaded and ready to send!';
         } catch (err) {
           flyerStatus.textContent = `Upload failed: ${err.message}`;
         }
