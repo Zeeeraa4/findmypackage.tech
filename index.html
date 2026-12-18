@@ -4,7 +4,7 @@
   <meta name="google-site-verification" content="RUI7rtBlYCV0kzdCwJJfeJ8ueKSg_NOVIK5Mqzm43T4" />
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Snapmail – Send Disappearing Emails in 5 Seconds (Zero Login)</title>
+  <title>Snapmail - Send Disappearing Emails in 5 Seconds (Zero Login)</title>
   <meta name="description" content="Snapchat for email. Send private, disappearing messages directly to any inbox or claim a #tag in 5 seconds with zero login.">
   <meta property="og:site_name" content="Snapmail">
   <meta name="application-name" content="Snapmail">
@@ -20,17 +20,17 @@
   </script>
   <!-- Open Graph / Social Link Preview -->
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://snapmail.live/">
-  <meta property="og:title" content="Snapmail – Snapchat for email">
+  <meta property="og:url" content="https://snapmail.live">
+  <meta property="og:title" content="Snapmail - Snapchat for email">
   <meta property="og:description" content="Snapchat for email. Send disappearing messages directly to any inbox or claim a #tag in 5 seconds with zero login.">
   <!-- Favicon matching the Snapmail envelope logo -->
   <link rel="icon" type="image/png" href="/favicon.png">
   <link rel="apple-touch-icon" href="/favicon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Oswald:wght@700&display=swap" rel="stylesheet">
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <script src="https://tailwindcss.com"></script>
+  <script src="https://cloudflare.com"></script>
   <style>
     body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
     .font-brand { font-family: 'Oswald', sans-serif; }
@@ -53,7 +53,7 @@
           SNAPMAIL
         </h1>
         <span class="flex h-10 w-14 items-center justify-center rounded-md border-[3px] border-black bg-white sm:h-12 sm:w-16" aria-hidden="true">
-          <svg viewBox="0 0 58 40" class="h-full w-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <svg viewBox="0 0 58 40" class="h-full w-full" fill="none" xmlns="http://w3.org">
             <path d="M2 3L29 23L56 3" stroke="#000000" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
             <path d="M2 37L21 19" stroke="#000000" stroke-width="3.4" stroke-linecap="round"/>
             <path d="M56 37L37 19" stroke="#000000" stroke-width="3.4" stroke-linecap="round"/>
@@ -61,7 +61,7 @@
         </span>
       </div>
       <p class="mt-4 text-base font-semibold leading-relaxed text-black/90 sm:text-lg">
-        Snapchat for email. Send disappearing messages straight to any inbox—or claim a #tag in 5 seconds with zero login.
+        Snapchat for email &amp; chat. Send disappearing messages straight to any inbox, WhatsApp, or SMS—or claim a #tag in 5 seconds with zero login.
       </p>
       <div class="mt-4 flex flex-wrap gap-2">
         <span class="rounded-full border-2 border-black bg-white px-3 py-1 text-xs font-extrabold uppercase tracking-wide">15s Self-Destruct Viewer</span>
@@ -90,8 +90,23 @@
 
       <!-- Loading state -->
       <div id="eph-loading" class="py-10 text-center">
-        <p class="font-brand text-2xl font-bold uppercase tracking-tight text-black">Decrypting Self-Destructing Message…</p>
+        <p class="font-brand text-2xl font-bold uppercase tracking-tight text-black">Decrypting Self-Destructing Message...</p>
         <p class="mt-1 text-xs font-semibold text-neutral-600">This message will be permanently wiped from our servers once opened.</p>
+      </div>
+
+      <!-- Tap to Reveal Gate (Prevents WhatsApp/iMessage/Email link scanners from burning the 15s timer) -->
+      <div id="eph-ready" class="hidden py-8 text-center">
+        <div class="mx-auto inline-flex h-14 w-14 items-center justify-center rounded-full border-[3px] border-black bg-[#FFFC00] text-2xl">
+          🔒
+        </div>
+        <h2 class="font-brand mt-4 text-3xl font-bold uppercase tracking-tight text-black">15-Second Message Ready</h2>
+        <p class="mx-auto mt-2 max-w-md text-sm font-semibold text-neutral-700">
+          Once you tap below, you have <strong>15 seconds</strong> to view this note before it permanently self-destructs.
+        </p>
+        <button id="eph-reveal-btn" type="button"
+          class="font-brand mt-6 inline-block rounded-full border-[3px] border-black bg-black px-8 py-3.5 text-lg font-bold uppercase tracking-wider text-[#FFFC00] transition hover:bg-neutral-800">
+          Tap to Reveal (15s) →
+        </button>
       </div>
 
       <!-- Active Message Content -->
@@ -121,7 +136,7 @@
         </p>
         <a href="https://snapmail.live"
           class="font-brand mt-6 inline-block rounded-full border-[3px] border-black bg-black px-6 py-3 text-base font-bold uppercase tracking-wider text-[#FFFC00] transition hover:bg-neutral-800">
-          Send a Disappearing Message →
+          Send a 15-Second Reply Back →
         </a>
       </div>
     </section>
@@ -130,11 +145,11 @@
       <!-- Card 1: broadcast / direct send (placed first for instant visitor action) -->
       <section class="hard-card rounded-2xl bg-white p-6 sm:p-7">
         <h2 class="font-brand text-2xl font-bold uppercase tracking-tight text-black">Send Disappearing Message</h2>
-        <p class="mt-1 text-sm font-medium text-neutral-700">Send a 15-second self-destructing message to any email—or broadcast to a #tag group.</p>
+        <p class="mt-1 text-sm font-medium text-neutral-700">Send a 15-second self-destructing message to any email, WhatsApp, or SMS—or broadcast to a #tag group.</p>
         <form id="broadcast-form" class="mt-6 space-y-4" novalidate>
           <div>
             <label for="bc-to-email" class="mb-1.5 block text-xs font-extrabold uppercase tracking-wider text-black">
-              Recipient Email <span class="font-semibold normal-case text-neutral-500">(15s self-destruct link, no tag needed)</span>
+              Recipient Email <span class="font-semibold normal-case text-neutral-500">(optional if sharing via WhatsApp / SMS)</span>
             </label>
             <input id="bc-to-email" type="email" autocomplete="email" placeholder="friend@example.com"
               class="hard-input w-full rounded-xl bg-white px-3.5 py-2.5 font-medium text-black placeholder-neutral-400 outline-none transition focus:bg-[#FFFFE0] focus:ring-2 focus:ring-black/20">
@@ -170,6 +185,7 @@
             <textarea id="bc-desc" rows="3" maxlength="500" placeholder="Heads up! Here is the private code **VIP50**—save it before the 15s timer runs out."
               class="hard-input w-full resize-none rounded-xl bg-white px-3.5 py-2.5 font-medium text-black placeholder-neutral-400 outline-none transition focus:bg-[#FFFFE0] focus:ring-2 focus:ring-black/20"></textarea>
           </div>
+
           <!-- Collapsible Marketing Extras: Flyer Image & CTA Button -->
           <details class="rounded-xl border-2 border-black bg-[#F9F9F6] p-3">
             <summary class="cursor-pointer text-xs font-extrabold uppercase tracking-wider text-black">
@@ -206,15 +222,39 @@
               </div>
             </div>
           </details>
+
           <label class="flex items-start gap-2.5 text-xs font-medium text-neutral-700 cursor-pointer">
             <input id="bc-safety" type="checkbox" required class="mt-0.5 h-4 w-4 rounded border-2 border-black accent-black">
             <span>I confirm this message is legitimate, contains <strong>no</strong> spam or deceptive links, and is meant for the recipient(s).</span>
           </label>
+
           <button type="submit"
             class="font-brand w-full rounded-full border-[3px] border-black bg-black px-4 py-3 text-lg font-bold uppercase tracking-wider text-[#FFFC00] transition hover:bg-neutral-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50">
             Send Disappearing Message →
           </button>
+
           <p id="broadcast-status" role="status" aria-live="polite" class="min-h-[1.25rem] text-sm font-bold"></p>
+
+          <!-- Share via WhatsApp / SMS / Link (Revealed once 15s link is created) -->
+          <div id="share-actions" class="hidden mt-4 pt-4 border-t-[3px] border-black space-y-2.5">
+            <p class="text-xs font-extrabold uppercase tracking-wider text-black">
+              Send this 15-second link via WhatsApp or Text:
+            </p>
+            <div class="grid grid-cols-2 gap-2.5">
+              <a id="share-whatsapp" href="#" target="_blank" rel="noopener noreferrer"
+                class="flex items-center justify-center gap-1.5 rounded-full border-[3px] border-black bg-[#25D366] px-3 py-2.5 text-sm font-extrabold uppercase tracking-wide text-black transition hover:brightness-95">
+                WhatsApp →
+              </a>
+              <a id="share-sms" href="#"
+                class="flex items-center justify-center gap-1.5 rounded-full border-[3px] border-black bg-[#FFFC00] px-3 py-2.5 text-sm font-extrabold uppercase tracking-wide text-black transition hover:brightness-95">
+                Text / SMS →
+              </a>
+            </div>
+            <button id="share-native" type="button"
+              class="w-full rounded-full border-[3px] border-black bg-white px-3 py-2 text-xs font-extrabold uppercase tracking-wider text-black transition hover:bg-neutral-100">
+              Copy 15s Link / More Apps
+            </button>
+          </div>
         </form>
       </section>
 
@@ -238,7 +278,7 @@
             <label for="sub-pin" class="mb-1.5 block text-xs font-extrabold uppercase tracking-wider text-black">
               Creator PIN <span class="font-semibold normal-case text-neutral-500">(optional, 4 digits to lock new tag)</span>
             </label>
-            <input id="sub-pin" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="e.g. 1234"
+            <input id="sub-pin" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="exg. 1234"
               class="hard-input w-full rounded-xl bg-white px-3.5 py-2.5 font-medium text-black placeholder-neutral-400 outline-none transition focus:bg-[#FFFFE0] focus:ring-2 focus:ring-black/20">
           </div>
           <button type="submit"
@@ -247,6 +287,7 @@
           </button>
           <p id="subscribe-status" role="status" aria-live="polite" class="min-h-[1.25rem] text-sm font-bold"></p>
         </form>
+
         <!-- 1-Click Share Link & QR Code Box -->
         <div id="share-kit" class="mt-5 hidden rounded-xl border-[3px] border-black bg-[#FFFC00] p-4">
           <div class="flex items-center justify-between gap-2">
@@ -312,7 +353,7 @@
               <li>✓ Up to 5,000 white-label sends/mo (No Snapmail branding)</li>
             </ul>
           </div>
-          <a id="gumroad-upgrade-link" href="https://snapmaillive.gumroad.com/l/wdgxvo?wanted=true" target="_blank" rel="noopener"
+          <a id="gumroad-upgrade-link" href="https://gumroad.com" target="_blank" rel="noopener"
             class="font-brand shrink-0 rounded-full border-[3px] border-black bg-black px-5 py-3 text-center text-base font-bold uppercase tracking-wider text-[#FFFC00] transition hover:bg-neutral-800">
             Upgrade — $12/mo
           </a>
@@ -353,8 +394,8 @@
   </main>
 
   <script>
-    const API_BASE = 'https://xqqoymwsamdfpozuphze.supabase.co/functions/v1/api';
-    const GUMROAD_PRODUCT_URL = 'https://snapmaillive.gumroad.com/l/wdgxvo?wanted=true';
+    const API_BASE = 'https://supabase.co';
+    const GUMROAD_PRODUCT_URL = 'https://gumroad.com';
     const subKeyInput = document.getElementById('sub-key');
     const bcKeyInput = document.getElementById('bc-key');
     const bcToEmailInput = document.getElementById('bc-to-email');
@@ -394,6 +435,58 @@
       );
     }
 
+    // Populate WhatsApp, SMS, and Native Share Buttons when a 15s message URL is ready
+    function populateShareButtons(snapmailUrl, senderName = 'Someone') {
+      const shareBox = document.getElementById('share-actions');
+      const waBtn = document.getElementById('share-whatsapp');
+      const smsBtn = document.getElementById('share-sms');
+      const nativeBtn = document.getElementById('share-native');
+
+      if (!shareBox || !snapmailUrl) return;
+
+      const messageText = `${senderName} sent you a quick note via Snapmail (expires in 15 seconds): ${snapmailUrl}`;
+      const encodedText = encodeURIComponent(messageText);
+
+      // 1. WhatsApp Click-to-Chat URL
+      waBtn.href = `https://wa.me{encodedText}`;
+
+      // 2. Cross-platform SMS URI (iOS & Android)
+      const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+      smsBtn.href = isIOS ? `sms:&body=${encodedText}` : `sms:?body=${encodedText}`;
+
+      // 3. Native Mobile Share Sheet with Clipboard Fallback
+      nativeBtn.onclick = async () => {
+        if (navigator.share) {
+          try {
+            await navigator.share({
+              title: 'Snapmail (15-second view)',
+              text: `${senderName} sent you a quick note via Snapmail (expires in 15 seconds):`,
+              url: snapmailUrl,
+            });
+          } catch (_) {
+            // User canceled share sheet
+          }
+        } else {
+          try {
+            await navigator.clipboard.writeText(snapmailUrl);
+          } catch (_) {
+            const temp = document.createElement('input');
+            temp.value = snapmailUrl;
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand('copy');
+            document.body.removeChild(temp);
+          }
+          nativeBtn.textContent = 'Copied 15s Link!';
+          setTimeout(() => {
+            nativeBtn.textContent = 'Copy 15s Link / More Apps';
+          }, 2500);
+        }
+      };
+
+      shareBox.classList.remove('hidden');
+    }
+
     // Handle 15-Second Self-Destructing Message Viewer (?msg=...)
     const urlParams = new URLSearchParams(window.location.search);
     const msgId = (urlParams.get('msg') || '').trim();
@@ -403,6 +496,8 @@
       const mainGrid = document.getElementById('main-cards-grid');
       const manageCard = document.getElementById('manage-tag-card');
       const loadingEl = document.getElementById('eph-loading');
+      const readyEl = document.getElementById('eph-ready');
+      const revealBtn = document.getElementById('eph-reveal-btn');
       const contentEl = document.getElementById('eph-content');
       const destroyedEl = document.getElementById('eph-destroyed');
       const destroyedTitle = document.getElementById('eph-destroyed-title');
@@ -426,6 +521,7 @@
         document.getElementById('eph-image').src = '';
         document.getElementById('eph-cta-btn').href = '#';
         loadingEl.classList.add('hidden');
+        if (readyEl) readyEl.classList.add('hidden');
         contentEl.classList.add('hidden');
         secondsEl.textContent = '0s';
         progressEl.style.width = '0%';
@@ -445,7 +541,13 @@
         }
       });
 
-      (async () => {
+      // Show Tap-to-Reveal gate first so WhatsApp/iMessage/Email link preview bots don't consume the message
+      loadingEl.classList.add('hidden');
+      readyEl.classList.remove('hidden');
+
+      revealBtn.addEventListener('click', async () => {
+        readyEl.classList.add('hidden');
+        loadingEl.classList.remove('hidden');
         try {
           const res = await fetch(API_BASE, {
             method: 'POST',
@@ -514,7 +616,7 @@
             'Could not load this self-destructing message. It may have already expired.'
           );
         }
-      })();
+      });
     }
 
     function updateShareKit(rawTag) {
@@ -523,7 +625,7 @@
         shareKit.classList.add('hidden');
         return;
       }
-      const shareUrl = `https://snapmail.live/?tag=${encodeURIComponent(slug)}`;
+      const shareUrl = `https://snapmail.live{encodeURIComponent(slug)}`;
       shareTagBadge.textContent = `@${slug}`;
       shareUrlInput.value = shareUrl;
       shareKit.classList.remove('hidden');
@@ -667,7 +769,17 @@
         safetyAgreed: document.getElementById('bc-safety').checked,
       }),
       'Sending...',
-      () => {
+      (data) => {
+        const createdUrl = data.shareUrl || data.url || (data.id ? `https://snapmail.live{encodeURIComponent(data.id)}` : '');
+        const tagSlug = normalizeTag(document.getElementById('bc-key').value);
+        const senderLabel = tagSlug ? `@${tagSlug}` : 'Someone';
+
+        if (createdUrl) {
+          populateShareButtons(createdUrl, senderLabel);
+        } else if (tagSlug) {
+          populateShareButtons(`https://snapmail.live{encodeURIComponent(tagSlug)}`, senderLabel);
+        }
+
         bcToEmailInput.value = '';
         document.getElementById('bc-desc').value = '';
         document.getElementById('bc-image').value = '';
@@ -808,3 +920,4 @@
   </script>
 </body>
 </html>
+
