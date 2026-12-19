@@ -255,7 +255,7 @@
           </div>
           <button type="submit"
                   class="font-brand w-full rounded-full border-[3px] border-black bg-white px-4 py-3 text-lg font-bold uppercase tracking-wider text-black transition hover:bg-black hover:text-[#FFFC00] focus:outline-none focus-visible:ring-2 focus-visible:ring-black disabled:cursor-not-allowed disabled:opacity-50">
-            Join Tag →
+          Join Tag →
           </button>
           <p id="subscribe-status" role="status" aria-live="polite" class="min-h-[1.25rem] text-sm font-bold"></p>
         </form>
@@ -264,6 +264,16 @@
           <div class="flex items-center justify-between gap-2">
             <span class="text-xs font-extrabold uppercase tracking-wider text-black">Share Your Tag / Driver QR</span>
             <span id="share-tag-badge" class="rounded-full border-2 border-black bg-white px-2.5 py-0.5 text-xs font-extrabold">@tag</span>
+          </div>
+          <div class="mt-2.5 grid grid-cols-2 gap-1.5 rounded-lg border-2 border-black bg-white p-1">
+            <button type="button" id="mode-checkin-btn"
+              class="rounded-md bg-black px-2 py-1 text-[11px] font-extrabold uppercase text-[#FFFC00] transition">
+              📸 Driver Selfie QR
+            </button>
+            <button type="button" id="mode-join-btn"
+              class="rounded-md bg-white px-2 py-1 text-[11px] font-extrabold uppercase text-black transition hover:bg-neutral-100">
+              📣 #Tag List Invite
+            </button>
           </div>
           <div class="mt-2.5 flex items-center gap-2">
             <input id="share-url-input" type="text" readonly
@@ -530,13 +540,16 @@
         }
       })();
     }
+    let shareMode = 'checkin';
     function updateShareKit(rawTag) {
       const slug = normalizeTag(rawTag);
       if (!slug) {
         shareKit.classList.add('hidden');
         return;
       }
-      const shareUrl = `https://snapmail.live/?tag=${encodeURIComponent(slug)}&checkin=1`;
+      const shareUrl = shareMode === 'checkin'
+        ? `https://snapmail.live/?tag=${encodeURIComponent(slug)}&checkin=1`
+        : `https://snapmail.live/?tag=${encodeURIComponent(slug)}`;
       shareTagBadge.textContent = `@${slug}`;
       shareUrlInput.value = shareUrl;
       shareKit.classList.remove('hidden');
@@ -552,6 +565,18 @@
         });
       }
     }
+    document.getElementById('mode-checkin-btn').addEventListener('click', () => {
+      shareMode = 'checkin';
+      document.getElementById('mode-checkin-btn').className = 'rounded-md bg-black px-2 py-1 text-[11px] font-extrabold uppercase text-[#FFFC00] transition';
+      document.getElementById('mode-join-btn').className = 'rounded-md bg-white px-2 py-1 text-[11px] font-extrabold uppercase text-black transition hover:bg-neutral-100';
+      updateShareKit(subKeyInput.value);
+    });
+    document.getElementById('mode-join-btn').addEventListener('click', () => {
+      shareMode = 'join';
+      document.getElementById('mode-join-btn').className = 'rounded-md bg-black px-2 py-1 text-[11px] font-extrabold uppercase text-[#FFFC00] transition';
+      document.getElementById('mode-checkin-btn').className = 'rounded-md bg-white px-2 py-1 text-[11px] font-extrabold uppercase text-black transition hover:bg-neutral-100';
+      updateShareKit(subKeyInput.value);
+    });
     function updateGumroadLink(rawTag) {
       const slug = normalizeTag(rawTag);
       const upgradeLink = document.getElementById('gumroad-upgrade-link');
