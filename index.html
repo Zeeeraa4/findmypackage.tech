@@ -4,8 +4,8 @@
   <meta name="google-site-verification" content="RUI7rtBlYCV0kzdCwJJfeJ8ueKSg_NOVIK5Mqzm43T4" />
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Snapmail – Uber &amp; Lyft Driver Safety &amp; 15s Disappearing Emails</title>
-  <meta name="description" content="Uber &amp; Lyft driver safety QR check-ins (24h auto-delete)">
+  <title>Snapmail – Uber &amp; Lyft Driver Safety &amp; 2m Disappearing Emails</title>
+  <meta name="description" content="Uber &amp; Lyft driver safety QR check-ins (24h auto-delete) and 2-minute disappearing emails—zero login.">
   <meta property="og:site_name" content="Snapmail Driver Safety">
   <meta name="application-name" content="Snapmail Driver Safety">
   <link rel="canonical" href="https://snapmail.live">
@@ -15,15 +15,15 @@
     "@type": "WebSite",
     "name": "Snapmail Driver Safety",
     "alternateName": ["Snapmail", "Snapmail Live", "snapmail.live"],
-    "description": "Snapmail for Uber and Lyft driver safety: 24-hour auto-deleting QR rider selfie check-ins and 15-second disappearing emails with zero login.",
+    "description": "Snapmail for Uber and Lyft driver safety: 24-hour auto-deleting QR rider selfie check-ins and 2-minute disappearing emails with zero login.",
     "url": "https://snapmail.live"
   }
   </script>
   <!-- Open Graph / Social Link Preview -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://snapmail.live/">
-  <meta property="og:title" content="Snapmail for Uber &amp; Lyft Driver Safety – 24h Selfie Check-Ins">
-  <meta property="og:description" content="Share a QR tag or 1-tap link for brightly lit rider selfie check-ins that auto-delete in 24 hours—plus 15-second disappearing emails with zero login.">
+  <meta property="og:title" content="Snapmail for Uber &amp; Lyft Driver Safety – 24h Selfie Check-Ins &amp; 2m Disappearing Emails">
+  <meta property="og:description" content="Share a QR tag or 1-tap link for brightly lit rider selfie check-ins that auto-delete in 24 hours—plus 2-minute disappearing emails with zero login.">
   <!-- Favicon matching the Snapmail envelope logo -->
   <link rel="icon" type="image/png" href="/favicon.png">
   <link rel="apple-touch-icon" href="/favicon.png">
@@ -62,10 +62,10 @@
         </span>
       </div>
       <p class="mt-4 text-base font-semibold leading-relaxed text-black/90 sm:text-lg">
-        Zero-login driver safety &amp; disappearing email. Share a QR tag for 24-hour auto-deleting Uber &amp; Lyft rider selfie check-ins—or send 15-second self-destructing messages to any inbox.
+        Zero-login driver safety &amp; disappearing email. Share a QR tag for 24-hour auto-deleting Uber &amp; Lyft rider selfie check-ins—or send 2-minute self-destructing messages to any inbox.
       </p>
       <div class="mt-4 flex flex-wrap gap-2">
-        <span class="rounded-full border-2 border-black bg-white px-3 py-1 text-xs font-extrabold uppercase tracking-wide">15s Self-Destruct Viewer</span>
+        <span class="rounded-full border-2 border-black bg-white px-3 py-1 text-xs font-extrabold uppercase tracking-wide">2m Self-Destruct Viewer</span>
         <span class="rounded-full border-2 border-black bg-white px-3 py-1 text-xs font-extrabold uppercase tracking-wide">Zero Login or Setup</span>
         <span class="rounded-full border-2 border-black bg-white px-3 py-1 text-xs font-extrabold uppercase tracking-wide">Zero-Trace Delivery</span>
         <a href="#subscribe-form" id="driver-safety-pill" class="rounded-full border-2 border-black bg-white px-3 py-1 text-xs font-extrabold uppercase tracking-wide transition hover:bg-black hover:text-[#FFFC00]">
@@ -73,16 +73,16 @@
         </a>
       </div>
     </header>
-    <!-- 15-Second / 24-Hour Ephemeral Message Viewer (Shown when ?msg=<uuid> is opened) -->
+    <!-- 2-Minute / 24-Hour Ephemeral Message Viewer (Shown when ?msg=<uuid> is opened) -->
     <section id="ephemeral-viewer" class="hard-card mb-8 hidden rounded-2xl bg-white p-6 sm:p-8">
       <div class="flex flex-wrap items-center justify-between gap-3 border-b-[3px] border-black pb-4">
         <div class="flex items-center gap-2">
-          <span id="eph-view-tag" class="rounded-md bg-black px-2.5 py-1 text-xs font-black uppercase tracking-wider text-[#FFFC00]">SNAPMAIL • 15S VIEW</span>
+          <span id="eph-view-tag" class="rounded-md bg-black px-2.5 py-1 text-xs font-black uppercase tracking-wider text-[#FFFC00]">SNAPMAIL • 2M VIEW</span>
           <span id="eph-badge" class="rounded-full border-2 border-black bg-[#FFFC00] px-3 py-0.5 text-xs font-extrabold uppercase">🔒 Zero-Trace Message</span>
         </div>
         <div id="eph-timer-pill" class="inline-flex items-center gap-1.5 rounded-full border-[3px] border-black bg-[#FFFC00] px-3.5 py-1 text-sm font-black uppercase tracking-wider text-black">
           <span id="eph-timer-icon">⏳</span>
-          <span id="eph-seconds">15s</span>
+          <span id="eph-seconds">2:00</span>
         </div>
       </div>
       <!-- Progress bar -->
@@ -103,11 +103,11 @@
         <div id="eph-body" class="whitespace-pre-line rounded-xl border-[3px] border-black bg-[#FFFFE0] p-4 text-base font-semibold leading-relaxed text-black sm:text-lg"></div>
         <div id="eph-cta-wrap" class="hidden pt-1">
           <a id="eph-cta-btn" href="#" target="_blank" rel="noopener noreferrer"
-            class="font-brand inline-block rounded-full border-[3px] border-black bg-black px-6 py-2.5 text-base font-bold uppercase tracking-wider text-[#FFFC00] transition hover:bg-neutral-800">
+             class="font-brand inline-block rounded-full border-[3px] border-black bg-black px-6 py-2.5 text-base font-bold uppercase tracking-wider text-[#FFFC00] transition hover:bg-neutral-800">
             Open Link →
           </a>
         </div>
-        <p id="eph-warning-text" class="text-xs font-bold text-neutral-600">⚠️ Warning: Switching tabs or letting the 15-second timer hit 0 will permanently destroy this message.</p>
+        <p id="eph-warning-text" class="text-xs font-bold text-neutral-600">⚠️ Warning: Switching tabs or letting the 2-minute timer hit 0 will permanently destroy this message.</p>
       </div>
       <!-- Destroyed / Expired State -->
       <div id="eph-destroyed" class="hidden py-8 text-center">
@@ -119,7 +119,7 @@
           This message has self-destructed and has been permanently wiped from Snapmail's servers. Zero trace remains.
         </p>
         <a href="https://snapmail.live"
-          class="font-brand mt-6 inline-block rounded-full border-[3px] border-black bg-black px-6 py-3 text-base font-bold uppercase tracking-wider text-[#FFFC00] transition hover:bg-neutral-800">
+           class="font-brand mt-6 inline-block rounded-full border-[3px] border-black bg-black px-6 py-3 text-base font-bold uppercase tracking-wider text-[#FFFC00] transition hover:bg-neutral-800">
           Send a Disappearing Message →
         </a>
       </div>
@@ -128,7 +128,7 @@
       <!-- Card 1: broadcast / direct send / rider safety check-in -->
       <section id="send-card" class="hard-card rounded-2xl bg-white p-6 sm:p-7">
         <h2 id="send-card-title" class="font-brand text-2xl font-bold uppercase tracking-tight text-black">Send Disappearing Message</h2>
-        <p id="send-card-sub" class="mt-1 text-sm font-medium text-neutral-700">Send a 15-second self-destructing message to any email—or broadcast to a #tag group.</p>
+        <p id="send-card-sub" class="mt-1 text-sm font-medium text-neutral-700">Send a 2-minute self-destructing message to any email—or broadcast to a #tag group.</p>
         <!-- Rider Safety Selfie Check-In Prompt (Shown only when ?tag=...&checkin=1) -->
         <div id="rider-checkin-banner" class="mt-4 hidden space-y-2.5 rounded-xl border-[3px] border-black bg-[#FFFC00] p-4">
           <p class="text-xs font-black uppercase tracking-wider text-black">🛡️ Driver Pickup Safety Check-In • <span id="checkin-tag-label">@driver</span></p>
@@ -136,7 +136,7 @@
             ☀️ Step into good lighting and take a clear, brightly lit live selfie on the spot. Your photo is sent privately to your driver and <strong>permanently self-destructs after 24 hours</strong>.
           </p>
           <label for="bc-image-file"
-            class="font-brand mt-1 flex w-full cursor-pointer items-center justify-center gap-2 rounded-full border-[3px] border-black bg-black px-4 py-3 text-base font-bold uppercase tracking-wider text-[#FFFC00] transition hover:bg-neutral-800">
+                 class="font-brand mt-1 flex w-full cursor-pointer items-center justify-center gap-2 rounded-full border-[3px] border-black bg-black px-4 py-3 text-base font-bold uppercase tracking-wider text-[#FFFC00] transition hover:bg-neutral-800">
             📸 Take Brightly Lit Selfie Now
           </label>
           <p class="text-[11px] font-semibold leading-snug text-black/80">
@@ -146,10 +146,10 @@
         <form id="broadcast-form" class="mt-6 space-y-4" novalidate>
           <div id="bc-email-wrap">
             <label for="bc-to-email" class="mb-1.5 block text-xs font-extrabold uppercase tracking-wider text-black">
-              Recipient Email <span class="font-semibold normal-case text-neutral-500">(15s self-destruct link, no tag needed)</span>
+              Recipient Email <span class="font-semibold normal-case text-neutral-500">(2m self-destruct link, no tag needed)</span>
             </label>
             <input id="bc-to-email" type="email" autocomplete="email" placeholder="friend@example.com"
-              class="hard-input w-full rounded-xl bg-white px-3.5 py-2.5 font-medium text-black placeholder-neutral-400 outline-none transition focus:bg-[#FFFFE0] focus:ring-2 focus:ring-black/20">
+                   class="hard-input w-full rounded-xl bg-white px-3.5 py-2.5 font-medium text-black placeholder-neutral-400 outline-none transition focus:bg-[#FFFFE0] focus:ring-2 focus:ring-black/20">
           </div>
           <div id="bc-tag-row" class="grid gap-3 sm:grid-cols-3">
             <div class="sm:col-span-2">
@@ -157,18 +157,18 @@
                 Or #Tag Name <span class="font-semibold normal-case text-neutral-500">(group)</span>
               </label>
               <input id="bc-key" type="text" maxlength="64" placeholder="my-private-tag"
-                class="hard-input w-full rounded-xl bg-white px-3.5 py-2.5 font-medium text-black placeholder-neutral-400 outline-none transition focus:bg-[#FFFFE0] focus:ring-2 focus:ring-black/20">
+                     class="hard-input w-full rounded-xl bg-white px-3.5 py-2.5 font-medium text-black placeholder-neutral-400 outline-none transition focus:bg-[#FFFFE0] focus:ring-2 focus:ring-black/20">
             </div>
             <div id="bc-pin-wrap">
               <label for="bc-pin" class="mb-1.5 block text-xs font-extrabold uppercase tracking-wider text-black">Tag PIN</label>
               <input id="bc-pin" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="If set"
-                class="hard-input w-full rounded-xl bg-white px-3.5 py-2.5 font-medium text-black placeholder-neutral-400 outline-none transition focus:bg-[#FFFFE0] focus:ring-2 focus:ring-black/20">
+                     class="hard-input w-full rounded-xl bg-white px-3.5 py-2.5 font-medium text-black placeholder-neutral-400 outline-none transition focus:bg-[#FFFFE0] focus:ring-2 focus:ring-black/20">
             </div>
           </div>
           <div id="bc-type-wrap">
             <label for="bc-type" class="mb-1.5 block text-xs font-extrabold uppercase tracking-wider text-black">Message Category</label>
             <select id="bc-type"
-              class="hard-input w-full rounded-xl bg-white px-3.5 py-2.5 font-semibold text-black outline-none transition focus:bg-[#FFFFE0] focus:ring-2 focus:ring-black/20">
+                    class="hard-input w-full rounded-xl bg-white px-3.5 py-2.5 font-semibold text-black outline-none transition focus:bg-[#FFFFE0] focus:ring-2 focus:ring-black/20">
               <option value="truck">🔒 Zero-Trace Message</option>
               <option value="sticker">📣 Private Update</option>
               <option value="urgent">🚨 Urgent Private Alert</option>
@@ -179,8 +179,8 @@
             <label id="bc-desc-label" for="bc-desc" class="mb-1.5 block text-xs font-extrabold uppercase tracking-wider text-black">
               Private Message <span class="font-semibold normal-case text-neutral-500">(use **bold** for codes or highlights)</span>
             </label>
-            <textarea id="bc-desc" rows="3" maxlength="500" placeholder="Heads up! Here is the private code **VIP50**—save it before the 15s timer runs out."
-              class="hard-input w-full resize-none rounded-xl bg-white px-3.5 py-2.5 font-medium text-black placeholder-neutral-400 outline-none transition focus:bg-[#FFFFE0] focus:ring-2 focus:ring-black/20"></textarea>
+            <textarea id="bc-desc" rows="3" maxlength="500" placeholder="Heads up! Here is the private code **VIP50**—save it before the 2m timer runs out."
+                      class="hard-input w-full resize-none rounded-xl bg-white px-3.5 py-2.5 font-medium text-black placeholder-neutral-400 outline-none transition focus:bg-[#FFFFE0] focus:ring-2 focus:ring-black/20"></textarea>
           </div>
           <!-- Collapsible Marketing Extras: Flyer Image & CTA Button -->
           <details id="bc-extras-details" class="rounded-xl border-2 border-black bg-[#F9F9F6] p-3">
@@ -192,38 +192,39 @@
                 <div class="mb-1 flex items-center justify-between">
                   <label for="bc-image" class="block text-xs font-bold text-black">Image / Attachment (Upload or Paste URL)</label>
                   <label for="bc-image-file"
-                    class="cursor-pointer rounded-md border border-black bg-[#FFE600] px-2 py-0.5 text-[11px] font-extrabold text-black transition hover:bg-black hover:text-[#FFE600]">
+                         class="cursor-pointer rounded-md border border-black bg-[#FFE600] px-2 py-0.5 text-[11px] font-extrabold text-black transition hover:bg-black hover:text-[#FFE600]">
                     📁 Upload Image
                   </label>
                   <input id="bc-image-file" type="file" accept="image/png,image/jpeg,image/webp,image/gif" class="hidden">
                 </div>
                 <input id="bc-image" type="url" maxlength="300" placeholder="Upload an image above or paste direct .png / .jpg link"
-                  pattern="https?://.+\.(png|jpg|jpeg|gif|webp)(\?.*)?$"
-                  title="Upload an image above or paste a direct image URL ending in .png, .jpg, .jpeg, .gif, or .webp."
-                  class="w-full rounded-lg border-2 border-black bg-white px-3 py-2 text-sm font-medium text-black placeholder-neutral-400 outline-none focus:bg-[#FFFFE0]">
+                       pattern="https?://.+\.(png|jpg|jpeg|gif|webp)(\?.*)?$"
+                       title="Upload an image above or paste a direct image URL ending in .png, .jpg, .jpeg, .gif, or .webp."
+                       class="w-full rounded-lg border-2 border-black bg-white px-3 py-2 text-sm font-medium text-black placeholder-neutral-400 outline-none focus:bg-[#FFFFE0]">
                 <p id="bc-upload-status" class="mt-1 hidden text-xs font-bold text-black"></p>
               </div>
               <div id="bc-cta-row" class="grid gap-2.5 sm:grid-cols-2">
                 <div>
                   <label for="bc-cta-text" class="mb-1 block text-xs font-bold text-black">Button Label</label>
                   <input id="bc-cta-text" type="text" maxlength="40" placeholder="Open Link →"
-                    class="w-full rounded-lg border-2 border-black bg-white px-3 py-2 text-sm font-medium text-black placeholder-neutral-400 outline-none focus:bg-[#FFFFE0]">
+                         class="w-full rounded-lg border-2 border-black bg-white px-3 py-2 text-sm font-medium text-black placeholder-neutral-400 outline-none focus:bg-[#FFFFE0]">
                 </div>
                 <div>
                   <label for="bc-cta-url" class="mb-1 block text-xs font-bold text-black">Button Link URL</label>
                   <input id="bc-cta-url" type="url" maxlength="300" placeholder="https://yourlink.com"
-                    onblur="if(this.value && !/^https?:\/\//i.test(this.value.trim())) this.value = 'https://' + this.value.trim();"
-                    class="w-full rounded-lg border-2 border-black bg-white px-3 py-2 text-sm font-medium text-black placeholder-neutral-400 outline-none focus:bg-[#FFFFE0]">
+                         onblur="if(this.value && !/^https?:\/\//i.test(this.value.trim())) this.value = 'https://' + this.value.trim();"
+                         class="w-full rounded-lg border-2 border-black bg-white px-3 py-2 text-sm font-medium text-black placeholder-neutral-400 outline-none focus:bg-[#FFFFE0]">
                 </div>
               </div>
             </div>
           </details>
           <label class="flex items-start gap-2.5 text-xs font-medium text-neutral-700 cursor-pointer">
-            <input id="bc-safety" type="checkbox" required class="mt-0.5 h-4 w-4 rounded border-2 border-black accent-black">
+            <input id="bc-safety" type="checkbox" required
+                   class="mt-0.5 h-4 w-4 rounded border-2 border-black accent-black">
             <span id="bc-safety-text">I confirm this message is legitimate, contains <strong>no</strong> spam or deceptive links, and is meant for the recipient(s).</span>
           </label>
           <button id="bc-submit-btn" type="submit"
-            class="font-brand w-full rounded-full border-[3px] border-black bg-black px-4 py-3 text-lg font-bold uppercase tracking-wider text-[#FFFC00] transition hover:bg-neutral-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50">
+                  class="font-brand w-full rounded-full border-[3px] border-black bg-black px-4 py-3 text-lg font-bold uppercase tracking-wider text-[#FFFC00] transition hover:bg-neutral-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50">
             Send Disappearing Message →
           </button>
           <p id="broadcast-status" role="status" aria-live="polite" class="min-h-[1.25rem] text-sm font-bold"></p>
@@ -237,12 +238,12 @@
           <div>
             <label for="sub-email" class="mb-1.5 block text-xs font-extrabold uppercase tracking-wider text-black">Your Email</label>
             <input id="sub-email" type="email" required autocomplete="email" placeholder="you@example.com"
-              class="hard-input w-full rounded-xl bg-white px-3.5 py-2.5 font-medium text-black placeholder-neutral-400 outline-none transition focus:bg-[#FFFFE0] focus:ring-2 focus:ring-black/20">
+                   class="hard-input w-full rounded-xl bg-white px-3.5 py-2.5 font-medium text-black placeholder-neutral-400 outline-none transition focus:bg-[#FFFFE0] focus:ring-2 focus:ring-black/20">
           </div>
           <div>
             <label for="sub-key" class="mb-1.5 block text-xs font-extrabold uppercase tracking-wider text-black">Tag Name</label>
             <input id="sub-key" type="text" required maxlength="64" placeholder="my-private-tag"
-              class="hard-input w-full rounded-xl bg-white px-3.5 py-2.5 font-medium text-black placeholder-neutral-400 outline-none transition focus:bg-[#FFFFE0] focus:ring-2 focus:ring-black/20">
+                   class="hard-input w-full rounded-xl bg-white px-3.5 py-2.5 font-medium text-black placeholder-neutral-400 outline-none transition focus:bg-[#FFFFE0] focus:ring-2 focus:ring-black/20">
             <p class="mt-1.5 text-xs font-medium text-neutral-600">Need a 1-on-1 message without joining a tag? Use the direct send form on the left.</p>
           </div>
           <div>
@@ -250,10 +251,10 @@
               Creator PIN <span class="font-semibold normal-case text-neutral-500">(optional, 4 digits to lock new tag)</span>
             </label>
             <input id="sub-pin" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="exg. 1234"
-              class="hard-input w-full rounded-xl bg-white px-3.5 py-2.5 font-medium text-black placeholder-neutral-400 outline-none transition focus:bg-[#FFFFE0] focus:ring-2 focus:ring-black/20">
+                   class="hard-input w-full rounded-xl bg-white px-3.5 py-2.5 font-medium text-black placeholder-neutral-400 outline-none transition focus:bg-[#FFFFE0] focus:ring-2 focus:ring-black/20">
           </div>
           <button type="submit"
-            class="font-brand w-full rounded-full border-[3px] border-black bg-white px-4 py-3 text-lg font-bold uppercase tracking-wider text-black transition hover:bg-black hover:text-[#FFFC00] focus:outline-none focus-visible:ring-2 focus-visible:ring-black disabled:cursor-not-allowed disabled:opacity-50">
+                  class="font-brand w-full rounded-full border-[3px] border-black bg-white px-4 py-3 text-lg font-bold uppercase tracking-wider text-black transition hover:bg-black hover:text-[#FFFC00] focus:outline-none focus-visible:ring-2 focus-visible:ring-black disabled:cursor-not-allowed disabled:opacity-50">
             Join Tag →
           </button>
           <p id="subscribe-status" role="status" aria-live="polite" class="min-h-[1.25rem] text-sm font-bold"></p>
@@ -266,9 +267,9 @@
           </div>
           <div class="mt-2.5 flex items-center gap-2">
             <input id="share-url-input" type="text" readonly
-              class="w-full rounded-lg border-2 border-black bg-white px-2.5 py-1.5 text-xs font-bold text-black outline-none">
+                   class="w-full rounded-lg border-2 border-black bg-white px-2.5 py-1.5 text-xs font-bold text-black outline-none">
             <button type="button" id="copy-link-btn"
-              class="shrink-0 rounded-lg border-2 border-black bg-black px-3 py-1.5 text-xs font-extrabold uppercase text-[#FFFC00] transition hover:bg-neutral-800">
+                    class="shrink-0 rounded-lg border-2 border-black bg-black px-3 py-1.5 text-xs font-extrabold uppercase text-[#FFFC00] transition hover:bg-neutral-800">
               Copy
             </button>
           </div>
@@ -278,11 +279,11 @@
               <p class="text-xs font-semibold leading-snug text-black">Share this QR link for 24h Uber &amp; Lyft rider selfie check-ins or private group alerts (voluntary on standard trips; follow platform guidelines).</p>
               <div class="flex flex-wrap gap-2">
                 <button type="button" id="download-qr-btn"
-                  class="rounded-lg border-2 border-black bg-white px-3 py-1.5 text-xs font-extrabold uppercase text-black transition hover:bg-black hover:text-[#FFFC00]">
+                        class="rounded-lg border-2 border-black bg-white px-3 py-1.5 text-xs font-extrabold uppercase text-black transition hover:bg-black hover:text-[#FFFC00]">
                   Download QR PNG
                 </button>
                 <button type="button" id="copy-driver-msg-btn"
-                  class="rounded-lg border-2 border-black bg-black px-3 py-1.5 text-xs font-extrabold uppercase text-[#FFFC00] transition hover:bg-neutral-800">
+                        class="rounded-lg border-2 border-black bg-black px-3 py-1.5 text-xs font-extrabold uppercase text-[#FFFC00] transition hover:bg-neutral-800">
                   Copy Uber/Lyft Msg
                 </button>
               </div>
@@ -304,11 +305,11 @@
       </div>
       <form id="manage-form" class="mt-5 grid gap-3 sm:grid-cols-3" novalidate>
         <input id="mg-key" type="text" required maxlength="64" placeholder="Your @tag name"
-          class="hard-input w-full rounded-xl bg-white px-3.5 py-2.5 font-medium text-black placeholder-neutral-400 outline-none focus:bg-[#FFFFE0]">
+               class="hard-input w-full rounded-xl bg-white px-3.5 py-2.5 font-medium text-black placeholder-neutral-400 outline-none focus:bg-[#FFFFE0]">
         <input id="mg-pin" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" required placeholder="4-digit Creator PIN"
-          class="hard-input w-full rounded-xl bg-white px-3.5 py-2.5 font-medium text-black placeholder-neutral-400 outline-none focus:bg-[#FFFFE0]">
+               class="hard-input w-full rounded-xl bg-white px-3.5 py-2.5 font-medium text-black placeholder-neutral-400 outline-none focus:bg-[#FFFFE0]">
         <button type="submit"
-          class="font-brand w-full rounded-full border-[3px] border-black bg-black px-4 py-2.5 text-base font-bold uppercase tracking-wider text-[#FFFC00] transition hover:bg-neutral-800">
+                class="font-brand w-full rounded-full border-[3px] border-black bg-black px-4 py-2.5 text-base font-bold uppercase tracking-wider text-[#FFFC00] transition hover:bg-neutral-800">
           Open Tag Manager
         </button>
       </form>
@@ -329,8 +330,8 @@
             </ul>
           </div>
           <a id="gumroad-upgrade-link" href="https://snapmaillive.gumroad.com/l/wdgxvo?wanted=true" target="_blank" rel="noopener"
-            class="font-brand shrink-0 rounded-full border-[3px] border-black bg-black px-5 py-3 text-center text-base font-bold uppercase tracking-wider text-[#FFFC00] transition hover:bg-neutral-800">
-            Upgrade — $12/mo
+             class="font-brand shrink-0 rounded-full border-[3px] border-black bg-black px-5 py-3 text-center text-base font-bold uppercase tracking-wider text-[#FFFC00] transition hover:bg-neutral-800">
+            Upgrade – $12/mo
           </a>
         </div>
         <p class="mt-2.5 text-xs font-semibold text-black/80">
@@ -347,7 +348,7 @@
           <div class="flex flex-wrap items-center gap-2">
             <span id="pro-follower-count" class="rounded-xl border-2 border-black bg-white px-3 py-1.5 text-sm font-extrabold">0 Members</span>
             <button type="button" id="export-csv-btn"
-              class="rounded-xl border-2 border-black bg-black px-3.5 py-1.5 text-xs font-extrabold uppercase text-[#FFFC00] transition hover:bg-neutral-800">
+                    class="rounded-xl border-2 border-black bg-black px-3.5 py-1.5 text-xs font-extrabold uppercase text-[#FFFC00] transition hover:bg-neutral-800">
               Export CSV
             </button>
           </div>
@@ -403,7 +404,7 @@
         '<a href="$1" target="_blank" rel="noopener noreferrer" class="underline font-extrabold text-black">$1</a>'
       );
     }
-    // Handle 15-Second / 24-Hour Ephemeral Message Viewer (?msg=...)
+    // Handle 2-Minute / 24-Hour Ephemeral Message Viewer (?msg=...)
     const urlParams = new URLSearchParams(window.location.search);
     const msgId = (urlParams.get('msg') || '').trim();
     const initialTag = normalizeTag(urlParams.get('tag'));
@@ -447,7 +448,7 @@
         if (!is24HourHold && document.hidden && !contentEl.classList.contains('hidden')) {
           destroyMessageView(
             'Message Destroyed',
-            'You left the screen, so this 15-second message self-destructed immediately.'
+            'You left the screen, so this 2-minute message self-destructed immediately.'
           );
         }
       });
@@ -472,8 +473,7 @@
             sticker: '📣 Private Update',
             truck: '🔒 Zero-Trace Message',
           };
-          document.getElementById('eph-badge').textContent =
-            badgeMap[data.alertType] || '🔒 Zero-Trace Message';
+          document.getElementById('eph-badge').textContent = badgeMap[data.alertType] || '🔒 Zero-Trace Message';
           if (data.imageUrl) {
             document.getElementById('eph-image').src = data.imageUrl;
             document.getElementById('eph-image-wrap').classList.remove('hidden');
@@ -505,8 +505,8 @@
             document.getElementById('eph-warning-text').textContent = '🛡️ 24-Hour Safety Hold: This selfie stays accessible for 24 hours after check-in, then permanently self-destructs from Snapmail.';
           } else {
             document.getElementById('eph-sender').textContent = `Sent via ${data.senderLabel || 'Snapmail'} • Wiped from server`;
-            let remaining = 15;
-            secondsEl.textContent = `${remaining}s`;
+            let remaining = 120;
+            secondsEl.textContent = `${Math.floor(remaining / 60)}:${String(remaining % 60).padStart(2, '0')}`;
             progressEl.style.width = '100%';
             countdownInterval = setInterval(() => {
               remaining -= 1;
@@ -514,9 +514,9 @@
                 destroyMessageView();
                 return;
               }
-              secondsEl.textContent = `${remaining}s`;
-              progressEl.style.width = `${Math.round((remaining / 15) * 100)}%`;
-              if (remaining <= 5) {
+              secondsEl.textContent = `${Math.floor(remaining / 60)}:${String(remaining % 60).padStart(2, '0')}`;
+              progressEl.style.width = `${Math.round((remaining / 120) * 100)}%`;
+              if (remaining <= 15) {
                 timerPill.classList.remove('bg-[#FFFC00]');
                 timerPill.classList.add('bg-red-600', 'text-white');
               }
@@ -622,7 +622,7 @@
     document.getElementById('copy-driver-msg-btn').addEventListener('click', async () => {
       const btn = document.getElementById('copy-driver-msg-btn');
       const link = shareUrlInput.value;
-      const msg = `Hi! Since Uber/Lyft doesn't show rider photos, I offer an optional 5-second safety check-in for late-night pickups: ${link} — No app or login needed, auto-deletes in 24h. Totally optional!`;
+      const msg = `Hi! Since Uber/Lyft doesn't show rider photos, I offer an optional 5-second safety check-in for late-night pickups: ${link} – No app or login needed, auto-deletes in 24h. Totally optional!`;
       try {
         await navigator.clipboard.writeText(msg);
       } catch (_) {
@@ -746,7 +746,7 @@
         <div class="flex items-center justify-between gap-2 rounded-lg border border-neutral-200 px-2.5 py-1.5">
           <span class="truncate font-semibold text-black">${email}</span>
           <button type="button" data-remove-email="${email}"
-            class="shrink-0 rounded-md border border-black bg-red-100 px-2 py-0.5 text-xs font-extrabold text-red-700 hover:bg-red-600 hover:text-white">
+                  class="shrink-0 rounded-md border border-black bg-red-100 px-2 py-0.5 text-xs font-extrabold text-red-700 hover:bg-red-600 hover:text-white">
             Remove
           </button>
         </div>
@@ -833,7 +833,7 @@
         const fileName = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
         const baseStorageUrl = ['https://', 'xqqoymwsamdfpozuphze', '.supabase.co/storage/v1/object'].join('');
         const uploadEndpoint = `${baseStorageUrl}/flyers/${fileName}`;
-        const sbKey = 'sb_publishable_bRg7a-ztOlrzD_DbcJp4Nw_WoD2PDJ9';
+        const sbKey = 'sb_publishable_bRg7a-zt0lrzD_DbcJp4Nw_WoD2PDJ9';
         const headers = {
           'apikey': sbKey,
           'Content-Type': file.type,
