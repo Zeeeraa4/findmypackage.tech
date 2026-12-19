@@ -73,7 +73,6 @@
         </a>
       </div>
     </header>
-
     <!-- 15-Second / 24-Hour Ephemeral Message Viewer (Shown when ?msg=<uuid> is opened) -->
     <section id="ephemeral-viewer" class="hard-card mb-8 hidden rounded-2xl bg-white p-6 sm:p-8">
       <div class="flex flex-wrap items-center justify-between gap-3 border-b-[3px] border-black pb-4">
@@ -86,18 +85,15 @@
           <span id="eph-seconds">15s</span>
         </div>
       </div>
-
       <!-- Progress bar -->
       <div id="eph-progress-wrap" class="mt-4 h-2.5 w-full overflow-hidden rounded-full border-2 border-black bg-neutral-200">
         <div id="eph-progress" class="h-full bg-black transition-all duration-1000 ease-linear" style="width: 100%;"></div>
       </div>
-
       <!-- Loading state -->
       <div id="eph-loading" class="py-10 text-center">
         <p class="font-brand text-2xl font-bold uppercase tracking-tight text-black">Decrypting Self-Destructing Message...</p>
         <p class="mt-1 text-xs font-semibold text-neutral-600">This message will be permanently wiped from our servers once expired.</p>
       </div>
-
       <!-- Active Message Content -->
       <div id="eph-content" class="mt-5 hidden space-y-4">
         <p id="eph-sender" class="text-xs font-extrabold uppercase tracking-wider text-neutral-600">Sent via Snapmail</p>
@@ -113,7 +109,6 @@
         </div>
         <p id="eph-warning-text" class="text-xs font-bold text-neutral-600">⚠️ Warning: Switching tabs or letting the 15-second timer hit 0 will permanently destroy this message.</p>
       </div>
-
       <!-- Destroyed / Expired State -->
       <div id="eph-destroyed" class="hidden py-8 text-center">
         <div class="mx-auto inline-flex h-14 w-14 items-center justify-center rounded-full border-[3px] border-black bg-[#FFFC00] text-2xl">
@@ -129,13 +124,11 @@
         </a>
       </div>
     </section>
-
     <div id="main-cards-grid" class="grid gap-8 md:grid-cols-2">
       <!-- Card 1: broadcast / direct send / rider safety check-in -->
       <section id="send-card" class="hard-card rounded-2xl bg-white p-6 sm:p-7">
         <h2 id="send-card-title" class="font-brand text-2xl font-bold uppercase tracking-tight text-black">Send Disappearing Message</h2>
         <p id="send-card-sub" class="mt-1 text-sm font-medium text-neutral-700">Send a 15-second self-destructing message to any email—or broadcast to a #tag group.</p>
-
         <!-- Rider Safety Selfie Check-In Prompt (Shown only when ?tag=...&checkin=1) -->
         <div id="rider-checkin-banner" class="mt-4 hidden space-y-2.5 rounded-xl border-[3px] border-black bg-[#FFFC00] p-4">
           <p class="text-xs font-black uppercase tracking-wider text-black">🛡️ Driver Pickup Safety Check-In • <span id="checkin-tag-label">@driver</span></p>
@@ -150,7 +143,6 @@
             For voluntary late-night safety check-ins and private/direct ride bookings. Always follow Uber &amp; Lyft Community Guidelines.
           </p>
         </div>
-
         <form id="broadcast-form" class="mt-6 space-y-4" novalidate>
           <div id="bc-email-wrap">
             <label for="bc-to-email" class="mb-1.5 block text-xs font-extrabold uppercase tracking-wider text-black">
@@ -237,7 +229,6 @@
           <p id="broadcast-status" role="status" aria-live="polite" class="min-h-[1.25rem] text-sm font-bold"></p>
         </form>
       </section>
-
       <!-- Card 2: subscribe / claim tag channel -->
       <section id="subscribe-card" class="hard-card rounded-2xl bg-white p-6 sm:p-7">
         <h2 class="font-brand text-2xl font-bold uppercase tracking-tight text-black">Join or Create a #Tag</h2>
@@ -267,7 +258,6 @@
           </button>
           <p id="subscribe-status" role="status" aria-live="polite" class="min-h-[1.25rem] text-sm font-bold"></p>
         </form>
-
         <!-- 1-Click Share Link & QR Code Box -->
         <div id="share-kit" class="mt-5 hidden rounded-xl border-[3px] border-black bg-[#FFFC00] p-4">
           <div class="flex items-center justify-between gap-2">
@@ -286,16 +276,21 @@
             <div id="qr-container" class="shrink-0 rounded-lg border-2 border-black bg-white p-1.5"></div>
             <div class="space-y-2">
               <p class="text-xs font-semibold leading-snug text-black">Share this QR link for 24h Uber &amp; Lyft rider selfie check-ins or private group alerts (voluntary on standard trips; follow platform guidelines).</p>
-              <button type="button" id="download-qr-btn"
-                class="rounded-lg border-2 border-black bg-white px-3 py-1.5 text-xs font-extrabold uppercase text-black transition hover:bg-black hover:text-[#FFFC00]">
-                Download QR PNG
-              </button>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" id="download-qr-btn"
+                  class="rounded-lg border-2 border-black bg-white px-3 py-1.5 text-xs font-extrabold uppercase text-black transition hover:bg-black hover:text-[#FFFC00]">
+                  Download QR PNG
+                </button>
+                <button type="button" id="copy-driver-msg-btn"
+                  class="rounded-lg border-2 border-black bg-black px-3 py-1.5 text-xs font-extrabold uppercase text-[#FFFC00] transition hover:bg-neutral-800">
+                  Copy Uber/Lyft Msg
+                </button>
+              </div>
             </div>
           </div>
         </div>
       </section>
     </div>
-
     <!-- Card 3: Manage Tag & Pro Controls -->
     <section id="manage-tag-card" class="hard-card mt-8 rounded-2xl bg-white p-6 sm:p-7">
       <div class="flex flex-wrap items-center justify-between gap-2">
@@ -307,7 +302,6 @@
           <p class="mt-1 text-sm font-medium text-neutral-700">Export your subscriber CSV, view live member counts, unlock unlimited 24h driver QR check-ins &amp; 5,000 white-label sends/mo.</p>
         </div>
       </div>
-
       <form id="manage-form" class="mt-5 grid gap-3 sm:grid-cols-3" novalidate>
         <input id="mg-key" type="text" required maxlength="64" placeholder="Your @tag name"
           class="hard-input w-full rounded-xl bg-white px-3.5 py-2.5 font-medium text-black placeholder-neutral-400 outline-none focus:bg-[#FFFFE0]">
@@ -322,7 +316,6 @@
       <p class="mt-1 text-xs font-medium text-neutral-600">
         Lost your 4-digit PIN? Email <a href="mailto:marketing@snapmail.live?subject=Snapmail%20PIN%20Reset" class="font-bold text-black underline hover:text-neutral-700">marketing@snapmail.live</a> with your Gumroad receipt email to reset it.
       </p>
-
       <!-- Upgrade Prompt (Shown if tag is not Pro yet) -->
       <div id="pro-upsell-box" class="mt-4 hidden rounded-xl border-[3px] border-black bg-[#FFFC00] p-4 sm:p-5">
         <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
@@ -344,7 +337,6 @@
           Tip: Your tag name will pre-fill automatically in the checkout popup. Once paid, click <strong>Open Tag Manager</strong> again to unlock immediately.
         </p>
       </div>
-
       <!-- Unlocked Pro Dashboard -->
       <div id="pro-dashboard" class="mt-4 hidden space-y-4 rounded-xl border-[3px] border-black bg-[#F9F9F6] p-4 sm:p-5">
         <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-black pb-3">
@@ -360,7 +352,6 @@
             </button>
           </div>
         </div>
-
         <!-- Subscriber List -->
         <div>
           <p class="mb-2 text-xs font-extrabold uppercase tracking-wider text-black">Active Tag Members</p>
@@ -368,14 +359,12 @@
         </div>
       </div>
     </section>
-
     <footer class="mt-12 space-y-1.5 text-xs font-semibold text-black/80">
       <p><a href="/blog/" class="underline font-bold">Guides &amp; Blog</a></p>
       <p>© 2026 Snapmail. All rights reserved. Built for private groups, creators, rideshare safety check-ins, and instant alerts.</p>
       <p>Disclaimer: Snapmail is a zero-trace private messaging and safety check-in tool. Not affiliated with Uber or Lyft. Please respect recipient inboxes and follow anti-spam and platform guidelines.</p>
     </footer>
   </main>
-
   <script>
     const API_BASE = 'https://xqqoymwsamdfpozuphze.supabase.co/functions/v1/api';
     const GUMROAD_PRODUCT_URL = 'https://snapmaillive.gumroad.com/l/wdgxvo?wanted=true';
@@ -390,7 +379,6 @@
     let currentSubscribers = [];
     let activeProTag = '';
     let activeProPin = '';
-
     function normalizeTag(raw) {
       return String(raw || '')
         .trim()
@@ -399,13 +387,11 @@
         .replace(/\s+/g, '-')
         .slice(0, 64);
     }
-
     function escapeHtmlClient(s) {
       return String(s || '').replace(/[&<>"']/g, (c) => ({
         '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
       }[c]));
     }
-
     function formatEphemeralBody(raw) {
       const escaped = escapeHtmlClient(raw);
       const withBold = escaped.replace(
@@ -417,13 +403,11 @@
         '<a href="$1" target="_blank" rel="noopener noreferrer" class="underline font-extrabold text-black">$1</a>'
       );
     }
-
     // Handle 15-Second / 24-Hour Ephemeral Message Viewer (?msg=...)
     const urlParams = new URLSearchParams(window.location.search);
     const msgId = (urlParams.get('msg') || '').trim();
     const initialTag = normalizeTag(urlParams.get('tag'));
     const isCheckinMode = urlParams.get('checkin') === '1' && Boolean(initialTag);
-
     if (msgId) {
       const viewer = document.getElementById('ephemeral-viewer');
       const mainGrid = document.getElementById('main-cards-grid');
@@ -436,15 +420,12 @@
       const secondsEl = document.getElementById('eph-seconds');
       const progressEl = document.getElementById('eph-progress');
       const timerPill = document.getElementById('eph-timer-pill');
-
       viewer.classList.remove('hidden');
       if (mainGrid) mainGrid.classList.add('hidden');
       if (manageCard) manageCard.classList.add('hidden');
-
       let countdownInterval = null;
       let isDestroyed = false;
       let is24HourHold = false;
-
       function destroyMessageView(reasonTitle, reasonSub) {
         if (isDestroyed) return;
         isDestroyed = true;
@@ -462,7 +443,6 @@
         if (reasonSub) destroyedSub.textContent = reasonSub;
         destroyedEl.classList.remove('hidden');
       }
-
       document.addEventListener('visibilitychange', () => {
         if (!is24HourHold && document.hidden && !contentEl.classList.contains('hidden')) {
           destroyMessageView(
@@ -471,7 +451,6 @@
           );
         }
       });
-
       (async () => {
         try {
           const res = await fetch(API_BASE, {
@@ -487,7 +466,6 @@
             );
             return;
           }
-
           const badgeMap = {
             urgent: '🚨 Urgent Private Alert',
             jobs: '🔑 Access Code / Invite',
@@ -496,28 +474,23 @@
           };
           document.getElementById('eph-badge').textContent =
             badgeMap[data.alertType] || '🔒 Zero-Trace Message';
-
           if (data.imageUrl) {
             document.getElementById('eph-image').src = data.imageUrl;
             document.getElementById('eph-image-wrap').classList.remove('hidden');
           }
-
           if (data.description) {
             document.getElementById('eph-body').innerHTML = formatEphemeralBody(data.description);
           } else {
             document.getElementById('eph-body').textContent = '(No text message included)';
           }
-
           if (data.ctaLabel && data.ctaUrl) {
             const ctaBtn = document.getElementById('eph-cta-btn');
             ctaBtn.textContent = data.ctaLabel;
             ctaBtn.href = data.ctaUrl;
             document.getElementById('eph-cta-wrap').classList.remove('hidden');
           }
-
           loadingEl.classList.add('hidden');
           contentEl.classList.remove('hidden');
-
           if (data.expiresAt) {
             is24HourHold = true;
             const expDate = new Date(data.expiresAt);
@@ -525,7 +498,6 @@
             const hrsLeft = Math.floor(minsLeft / 60);
             const remMins = minsLeft % 60;
             const timeLabel = hrsLeft > 0 ? `${hrsLeft}h ${remMins}m left` : `${minsLeft}m left`;
-
             document.getElementById('eph-view-tag').textContent = 'SNAPMAIL • 24H SAFETY HOLD';
             document.getElementById('eph-timer-icon').textContent = '🛡️';
             secondsEl.textContent = timeLabel;
@@ -536,7 +508,6 @@
             let remaining = 15;
             secondsEl.textContent = `${remaining}s`;
             progressEl.style.width = '100%';
-
             countdownInterval = setInterval(() => {
               remaining -= 1;
               if (remaining <= 0) {
@@ -559,7 +530,6 @@
         }
       })();
     }
-
     function updateShareKit(rawTag) {
       const slug = normalizeTag(rawTag);
       if (!slug) {
@@ -582,7 +552,6 @@
         });
       }
     }
-
     function updateGumroadLink(rawTag) {
       const slug = normalizeTag(rawTag);
       const upgradeLink = document.getElementById('gumroad-upgrade-link');
@@ -593,7 +562,6 @@
         ? `${GUMROAD_PRODUCT_URL}${sep}Tag%20Name=${encodeURIComponent(slug)}`
         : GUMROAD_PRODUCT_URL;
     }
-
     // Configure Rider Selfie Check-In Mode (?tag=...&checkin=1)
     if (isCheckinMode && !msgId) {
       const subCard = document.getElementById('subscribe-card');
@@ -605,30 +573,24 @@
         mainGrid.classList.remove('md:grid-cols-2');
         mainGrid.classList.add('max-w-xl', 'mx-auto');
       }
-
       document.getElementById('send-card-title').textContent = 'Driver Pickup Safety Check-In';
       document.getElementById('send-card-sub').textContent = `Snap a brightly lit live selfie for @${initialTag}. Auto-deletes after 24 hours.`;
       document.getElementById('checkin-tag-label').textContent = `@${initialTag}`;
       document.getElementById('rider-checkin-banner').classList.remove('hidden');
-
       document.getElementById('bc-email-wrap').classList.add('hidden');
       document.getElementById('bc-tag-row').classList.add('hidden');
       document.getElementById('bc-type-wrap').classList.add('hidden');
       document.getElementById('bc-cta-row').classList.add('hidden');
-
       const extrasDetails = document.getElementById('bc-extras-details');
       extrasDetails.open = true;
       document.getElementById('bc-extras-summary').textContent = '📸 Your Live Selfie Attachment (Required)';
-
       const fileInput = document.getElementById('bc-image-file');
       fileInput.setAttribute('capture', 'user');
-
       document.getElementById('bc-desc-label').innerHTML = 'Optional Note <span class="font-semibold normal-case text-neutral-500">(e.g. pickup spot or name)</span>';
       document.getElementById('bc-desc').placeholder = 'e.g. Waiting by the main entrance in a blue jacket';
       document.getElementById('bc-safety-text').innerHTML = `I confirm this is a live selfie taken on the spot for <strong>@${escapeHtmlClient(initialTag)}</strong> and understand it will auto-delete after 24 hours.`;
       document.getElementById('bc-submit-btn').textContent = 'Send 24h Safety Check-In →';
     }
-
     // Auto-fill tag from URL (?tag=...)
     if (initialTag) {
       subKeyInput.value = initialTag;
@@ -637,16 +599,13 @@
       updateShareKit(initialTag);
       updateGumroadLink(initialTag);
     }
-
     subKeyInput.addEventListener('input', (e) => {
       updateShareKit(e.target.value);
       if (!mgKeyInput.value) updateGumroadLink(e.target.value);
     });
-
     mgKeyInput.addEventListener('input', (e) => {
       updateGumroadLink(e.target.value);
     });
-
     document.getElementById('copy-link-btn').addEventListener('click', async () => {
       const btn = document.getElementById('copy-link-btn');
       try {
@@ -660,7 +619,23 @@
         setTimeout(() => { btn.textContent = 'Copy'; }, 1800);
       }
     });
-
+    document.getElementById('copy-driver-msg-btn').addEventListener('click', async () => {
+      const btn = document.getElementById('copy-driver-msg-btn');
+      const link = shareUrlInput.value;
+      const msg = `Hi! Since Uber/Lyft doesn't show rider photos, I offer an optional 5-second safety check-in for late-night pickups: ${link} — No app or login needed, auto-deletes in 24h. Totally optional!`;
+      try {
+        await navigator.clipboard.writeText(msg);
+      } catch (_) {
+        const ta = document.createElement('textarea');
+        ta.value = msg;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+      }
+      btn.textContent = 'Copied Msg!';
+      setTimeout(() => { btn.textContent = 'Copy Uber/Lyft Msg'; }, 2000);
+    });
     document.getElementById('download-qr-btn').addEventListener('click', () => {
       const slug = normalizeTag(subKeyInput.value) || 'snapmail';
       const canvas = qrContainer.querySelector('canvas');
@@ -674,7 +649,6 @@
       link.click();
       document.body.removeChild(link);
     });
-
     async function post(url, payload) {
       const res = await fetch(url, {
         method: 'POST',
@@ -687,7 +661,6 @@
       if (!res.ok) throw new Error(data.error || 'Something went wrong. Try again.');
       return data;
     }
-
     function wire(formId, statusId, url, getPayload, busyText, onSuccess) {
       const form = document.getElementById(formId);
       const status = document.getElementById(statusId);
@@ -715,7 +688,6 @@
         }
       });
     }
-
     wire('subscribe-form', 'subscribe-status', API_BASE,
       () => ({
         action: 'subscribe',
@@ -729,7 +701,6 @@
         document.getElementById('sub-email').value = '';
       }
     );
-
     wire('broadcast-form', 'broadcast-status', API_BASE,
       () => isCheckinMode
         ? ({
@@ -763,7 +734,6 @@
         if (upStatus) { upStatus.textContent = ''; upStatus.classList.add('hidden'); }
       }
     );
-
     function renderSubscriberList() {
       const listEl = document.getElementById('pro-subscriber-list');
       const countEl = document.getElementById('pro-follower-count');
@@ -803,7 +773,6 @@
         });
       });
     }
-
     wire('manage-form', 'manage-status', API_BASE,
       () => ({
         action: 'manage',
@@ -830,7 +799,6 @@
         renderSubscriberList();
       }
     );
-
     document.getElementById('export-csv-btn').addEventListener('click', () => {
       if (!currentSubscribers.length) {
         alert('No tag members to export yet.');
@@ -847,7 +815,6 @@
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
     });
-
     const flyerFileInput = document.getElementById('bc-image-file');
     const flyerUrlInput = document.getElementById('bc-image');
     const flyerStatus = document.getElementById('bc-upload-status');
