@@ -703,7 +703,10 @@
               headers: { 'apikey': sbKey, 'Content-Type': 'image/jpeg' },
               body: blob
             });
-            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            if (!res.ok) {
+            const errData = await res.json().catch(() => ({}));
+            throw new Error(errData.message || `HTTP ${res.status}`);
+          }
             document.getElementById('bc-image').value = `${baseStorageUrl}/public/flyers/${fileName}`;
             setUploadStatus('✓ Brightly lit live selfie ready to send!');
           } catch (err) {
