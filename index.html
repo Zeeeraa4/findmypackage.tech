@@ -73,6 +73,7 @@
         </a>
       </div>
     </header>
+
     <!-- 2-Minute / 24-Hour Ephemeral Message Viewer (Shown when ?msg=<uuid> is opened) -->
     <section id="ephemeral-viewer" class="hard-card mb-8 hidden rounded-2xl bg-white p-6 sm:p-8">
       <div class="flex flex-wrap items-center justify-between gap-3 border-b-[3px] border-black pb-4">
@@ -85,15 +86,18 @@
           <span id="eph-seconds">2:00</span>
         </div>
       </div>
+
       <!-- Progress bar -->
       <div id="eph-progress-wrap" class="mt-4 h-2.5 w-full overflow-hidden rounded-full border-2 border-black bg-neutral-200">
         <div id="eph-progress" class="h-full bg-black transition-all duration-1000 ease-linear" style="width: 100%;"></div>
       </div>
+
       <!-- Loading state -->
       <div id="eph-loading" class="py-10 text-center">
         <p class="font-brand text-2xl font-bold uppercase tracking-tight text-black">Decrypting Self-Destructing Message...</p>
         <p class="mt-1 text-xs font-semibold text-neutral-600">This message will be permanently wiped from our servers once expired.</p>
       </div>
+
       <!-- Active Message Content -->
       <div id="eph-content" class="mt-5 hidden space-y-4">
         <p id="eph-sender" class="text-xs font-extrabold uppercase tracking-wider text-neutral-600">Sent via Snapmail</p>
@@ -102,13 +106,13 @@
         </div>
         <div id="eph-body" class="whitespace-pre-line rounded-xl border-[3px] border-black bg-[#FFFFE0] p-4 text-base font-semibold leading-relaxed text-black sm:text-lg"></div>
         <div id="eph-cta-wrap" class="hidden pt-1">
-          <a id="eph-cta-btn" href="#" target="_blank" rel="noopener noreferrer"
-             class="font-brand inline-block rounded-full border-[3px] border-black bg-black px-6 py-2.5 text-base font-bold uppercase tracking-wider text-[#FFFC00] transition hover:bg-neutral-800">
+          <a id="eph-cta-btn" href="#" target="_blank" rel="noopener noreferrer" class="font-brand inline-block rounded-full border-[3px] border-black bg-black px-6 py-2.5 text-base font-bold uppercase tracking-wider text-[#FFFC00] transition hover:bg-neutral-800">
             Open Link →
           </a>
         </div>
         <p id="eph-warning-text" class="text-xs font-bold text-neutral-600">⚠️ Warning: Switching tabs or letting the 2-minute timer hit 0 will permanently destroy this message.</p>
       </div>
+
       <!-- Destroyed / Expired State -->
       <div id="eph-destroyed" class="hidden py-8 text-center">
         <div class="mx-auto inline-flex h-14 w-14 items-center justify-center rounded-full border-[3px] border-black bg-[#FFFC00] text-2xl">
@@ -118,70 +122,71 @@
         <p id="eph-destroyed-sub" class="mx-auto mt-2 max-w-md text-sm font-semibold text-neutral-700">
           This message has self-destructed and has been permanently wiped from Snapmail's servers. Zero trace remains.
         </p>
-        <a href="https://snapmail.live"
-           class="font-brand mt-6 inline-block rounded-full border-[3px] border-black bg-black px-6 py-3 text-base font-bold uppercase tracking-wider text-[#FFFC00] transition hover:bg-neutral-800">
+        <a href="https://snapmail.live" class="font-brand mt-6 inline-block rounded-full border-[3px] border-black bg-black px-6 py-3 text-base font-bold uppercase tracking-wider text-[#FFFC00] transition hover:bg-neutral-800">
           Send a Disappearing Message →
         </a>
       </div>
     </section>
+
     <div id="main-cards-grid" class="grid gap-8 md:grid-cols-2">
       <!-- Card 1: broadcast / direct send / rider safety check-in -->
       <section id="send-card" class="hard-card rounded-2xl bg-white p-6 sm:p-7">
         <h2 id="send-card-title" class="font-brand text-2xl font-bold uppercase tracking-tight text-black">Send Disappearing Message</h2>
         <p id="send-card-sub" class="mt-1 text-sm font-medium text-neutral-700">Send a 2-minute self-destructing message to any email—or broadcast to a #tag group.</p>
+
         <!-- Rider Safety Selfie Check-In Prompt (Shown only when ?tag=...&checkin=1) -->
         <div id="rider-checkin-banner" class="mt-4 hidden space-y-2.5 rounded-xl border-[3px] border-black bg-[#FFFC00] p-4">
           <p class="text-xs font-black uppercase tracking-wider text-black">🛡️ Driver Pickup Safety Check-In • <span id="checkin-tag-label">@driver</span></p>
           <p class="text-sm font-bold leading-snug text-black">
             ☀️ Step into good lighting and take a clear, brightly lit live selfie on the spot. Your photo is sent privately to your driver and <strong>permanently self-destructs after 24 hours</strong>.
           </p>
-          <label for="bc-image-file"
-                 class="font-brand mt-1 flex w-full cursor-pointer items-center justify-center gap-2 rounded-full border-[3px] border-black bg-black px-4 py-3 text-base font-bold uppercase tracking-wider text-[#FFFC00] transition hover:bg-neutral-800">
+          <label for="bc-image-file" class="font-brand mt-1 flex w-full cursor-pointer items-center justify-center gap-2 rounded-full border-[3px] border-black bg-black px-4 py-3 text-base font-bold uppercase tracking-wider text-[#FFFC00] transition hover:bg-neutral-800">
             📸 Take Brightly Lit Selfie Now
           </label>
+          <p id="checkin-upload-status" class="hidden text-center text-xs font-extrabold text-black"></p>
           <p class="text-[11px] font-semibold leading-snug text-black/80">
             For voluntary late-night safety check-ins and private/direct ride bookings. Always follow Uber &amp; Lyft Community Guidelines.
           </p>
         </div>
+
         <form id="broadcast-form" class="mt-6 space-y-4" novalidate>
           <div id="bc-email-wrap">
             <label for="bc-to-email" class="mb-1.5 block text-xs font-extrabold uppercase tracking-wider text-black">
               Recipient Email <span class="font-semibold normal-case text-neutral-500">(2m self-destruct link, no tag needed)</span>
             </label>
-            <input id="bc-to-email" type="email" autocomplete="email" placeholder="friend@example.com"
-                   class="hard-input w-full rounded-xl bg-white px-3.5 py-2.5 font-medium text-black placeholder-neutral-400 outline-none transition focus:bg-[#FFFFE0] focus:ring-2 focus:ring-black/20">
+            <input id="bc-to-email" type="email" autocomplete="email" placeholder="friend@example.com" class="hard-input w-full rounded-xl bg-white px-3.5 py-2.5 font-medium text-black placeholder-neutral-400 outline-none transition focus:bg-[#FFFFE0] focus:ring-2 focus:ring-black/20">
           </div>
+
           <div id="bc-tag-row" class="grid gap-3 sm:grid-cols-3">
             <div class="sm:col-span-2">
               <label for="bc-key" class="mb-1.5 block text-xs font-extrabold uppercase tracking-wider text-black">
                 Or #Tag Name <span class="font-semibold normal-case text-neutral-500">(group)</span>
               </label>
-              <input id="bc-key" type="text" maxlength="64" placeholder="my-private-tag"
-                     class="hard-input w-full rounded-xl bg-white px-3.5 py-2.5 font-medium text-black placeholder-neutral-400 outline-none transition focus:bg-[#FFFFE0] focus:ring-2 focus:ring-black/20">
+              <input id="bc-key" type="text" maxlength="64" placeholder="my-private-tag" class="hard-input w-full rounded-xl bg-white px-3.5 py-2.5 font-medium text-black placeholder-neutral-400 outline-none transition focus:bg-[#FFFFE0] focus:ring-2 focus:ring-black/20">
             </div>
             <div id="bc-pin-wrap">
               <label for="bc-pin" class="mb-1.5 block text-xs font-extrabold uppercase tracking-wider text-black">Tag PIN</label>
-              <input id="bc-pin" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="If set"
-                     class="hard-input w-full rounded-xl bg-white px-3.5 py-2.5 font-medium text-black placeholder-neutral-400 outline-none transition focus:bg-[#FFFFE0] focus:ring-2 focus:ring-black/20">
+              <input id="bc-pin" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="If set" class="hard-input w-full rounded-xl bg-white px-3.5 py-2.5 font-medium text-black placeholder-neutral-400 outline-none transition focus:bg-[#FFFFE0] focus:ring-2 focus:ring-black/20">
             </div>
           </div>
+
           <div id="bc-type-wrap">
             <label for="bc-type" class="mb-1.5 block text-xs font-extrabold uppercase tracking-wider text-black">Message Category</label>
-            <select id="bc-type"
-                    class="hard-input w-full rounded-xl bg-white px-3.5 py-2.5 font-semibold text-black outline-none transition focus:bg-[#FFFFE0] focus:ring-2 focus:ring-black/20">
+            <select id="bc-type" class="hard-input w-full rounded-xl bg-white px-3.5 py-2.5 font-semibold text-black outline-none transition focus:bg-[#FFFFE0] focus:ring-2 focus:ring-black/20">
               <option value="truck">🔒 Zero-Trace Message</option>
               <option value="sticker">📣 Private Update</option>
               <option value="urgent">🚨 Urgent Private Alert</option>
               <option value="jobs">🔑 Access Code / Invite</option>
             </select>
           </div>
+
           <div>
             <label id="bc-desc-label" for="bc-desc" class="mb-1.5 block text-xs font-extrabold uppercase tracking-wider text-black">
               Private Message <span class="font-semibold normal-case text-neutral-500">(use **bold** for codes or highlights)</span>
             </label>
-            <textarea id="bc-desc" rows="3" maxlength="500" placeholder="Heads up! Here is the private code **VIP50**—save it before the 2m timer runs out."
-                      class="hard-input w-full resize-none rounded-xl bg-white px-3.5 py-2.5 font-medium text-black placeholder-neutral-400 outline-none transition focus:bg-[#FFFFE0] focus:ring-2 focus:ring-black/20"></textarea>
+            <textarea id="bc-desc" rows="3" maxlength="500" placeholder="Heads up! Here is the private code **VIP50**—save it before the 2m timer runs out." class="hard-input w-full resize-none rounded-xl bg-white px-3.5 py-2.5 font-medium text-black placeholder-neutral-400 outline-none transition focus:bg-[#FFFFE0] focus:ring-2 focus:ring-black/20"></textarea>
           </div>
+
           <!-- Collapsible Marketing Extras: Flyer Image & CTA Button -->
           <details id="bc-extras-details" class="rounded-xl border-2 border-black bg-[#F9F9F6] p-3">
             <summary id="bc-extras-summary" class="cursor-pointer text-xs font-extrabold uppercase tracking-wider text-black">
@@ -191,74 +196,69 @@
               <div>
                 <div class="mb-1 flex items-center justify-between">
                   <label for="bc-image" class="block text-xs font-bold text-black">Image / Attachment (Upload or Paste URL)</label>
-                  <label for="bc-image-file"
-                         class="cursor-pointer rounded-md border border-black bg-[#FFE600] px-2 py-0.5 text-[11px] font-extrabold text-black transition hover:bg-black hover:text-[#FFE600]">
+                  <label for="bc-image-file" class="cursor-pointer rounded-md border border-black bg-[#FFE600] px-2 py-0.5 text-[11px] font-extrabold text-black transition hover:bg-black hover:text-[#FFE600]">
                     📁 Upload Image
                   </label>
-                  <input id="bc-image-file" type="file" accept="image/png,image/jpeg,image/webp,image/gif" class="hidden">
+                  <input id="bc-image-file" type="file" accept="image/*" class="sr-only">
                 </div>
-                <input id="bc-image" type="url" maxlength="300" placeholder="Upload an image above or paste direct .png / .jpg link"
-                       pattern="https?://.+\.(png|jpg|jpeg|gif|webp)(\?.*)?$"
-                       title="Upload an image above or paste a direct image URL ending in .png, .jpg, .jpeg, .gif, or .webp."
-                       class="w-full rounded-lg border-2 border-black bg-white px-3 py-2 text-sm font-medium text-black placeholder-neutral-400 outline-none focus:bg-[#FFFFE0]">
+                <input id="bc-image" type="url" maxlength="300" placeholder="Upload an image above or paste direct .png / .jpg link" pattern="https?://.+\.(png|jpg|jpeg|gif|webp)(\?.*)?$" title="Upload an image above or paste a direct image URL ending in .png, .jpg, .jpeg, .gif, or .webp." class="w-full rounded-lg border-2 border-black bg-white px-3 py-2 text-sm font-medium text-black placeholder-neutral-400 outline-none focus:bg-[#FFFFE0]">
                 <p id="bc-upload-status" class="mt-1 hidden text-xs font-bold text-black"></p>
               </div>
               <div id="bc-cta-row" class="grid gap-2.5 sm:grid-cols-2">
                 <div>
                   <label for="bc-cta-text" class="mb-1 block text-xs font-bold text-black">Button Label</label>
-                  <input id="bc-cta-text" type="text" maxlength="40" placeholder="Open Link →"
-                         class="w-full rounded-lg border-2 border-black bg-white px-3 py-2 text-sm font-medium text-black placeholder-neutral-400 outline-none focus:bg-[#FFFFE0]">
+                  <input id="bc-cta-text" type="text" maxlength="40" placeholder="Open Link →" class="w-full rounded-lg border-2 border-black bg-white px-3 py-2 text-sm font-medium text-black placeholder-neutral-400 outline-none focus:bg-[#FFFFE0]">
                 </div>
                 <div>
                   <label for="bc-cta-url" class="mb-1 block text-xs font-bold text-black">Button Link URL</label>
-                  <input id="bc-cta-url" type="url" maxlength="300" placeholder="https://yourlink.com"
-                         onblur="if(this.value && !/^https?:\/\//i.test(this.value.trim())) this.value = 'https://' + this.value.trim();"
-                         class="w-full rounded-lg border-2 border-black bg-white px-3 py-2 text-sm font-medium text-black placeholder-neutral-400 outline-none focus:bg-[#FFFFE0]">
+                  <input id="bc-cta-url" type="url" maxlength="300" placeholder="https://yourlink.com" onblur="if(this.value && !/^https?:\/\//i.test(this.value.trim())) this.value = 'https://' + this.value.trim();" class="w-full rounded-lg border-2 border-black bg-white px-3 py-2 text-sm font-medium text-black placeholder-neutral-400 outline-none focus:bg-[#FFFFE0]">
                 </div>
               </div>
             </div>
           </details>
+
           <label class="flex items-start gap-2.5 text-xs font-medium text-neutral-700 cursor-pointer">
-            <input id="bc-safety" type="checkbox" required
-                   class="mt-0.5 h-4 w-4 rounded border-2 border-black accent-black">
+            <input id="bc-safety" type="checkbox" required class="mt-0.5 h-4 w-4 rounded border-2 border-black accent-black">
             <span id="bc-safety-text">I confirm this message is legitimate, contains <strong>no</strong> spam or deceptive links, and is meant for the recipient(s).</span>
           </label>
-          <button id="bc-submit-btn" type="submit"
-                  class="font-brand w-full rounded-full border-[3px] border-black bg-black px-4 py-3 text-lg font-bold uppercase tracking-wider text-[#FFFC00] transition hover:bg-neutral-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50">
+
+          <button id="bc-submit-btn" type="submit" class="font-brand w-full rounded-full border-[3px] border-black bg-black px-4 py-3 text-lg font-bold uppercase tracking-wider text-[#FFFC00] transition hover:bg-neutral-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50">
             Send Disappearing Message →
           </button>
           <p id="broadcast-status" role="status" aria-live="polite" class="min-h-[1.25rem] text-sm font-bold"></p>
         </form>
       </section>
+
       <!-- Card 2: subscribe / claim tag channel -->
       <section id="subscribe-card" class="hard-card rounded-2xl bg-white p-6 sm:p-7">
         <h2 class="font-brand text-2xl font-bold uppercase tracking-tight text-black">Join or Create a #Tag</h2>
         <p class="mt-1 text-sm font-medium text-neutral-700">Join a private #tag channel or claim a new #tag for group blasts &amp; driver QR check-ins.</p>
+
         <form id="subscribe-form" class="mt-6 space-y-4" novalidate>
           <div>
             <label for="sub-email" class="mb-1.5 block text-xs font-extrabold uppercase tracking-wider text-black">Your Email</label>
-            <input id="sub-email" type="email" required autocomplete="email" placeholder="you@example.com"
-                   class="hard-input w-full rounded-xl bg-white px-3.5 py-2.5 font-medium text-black placeholder-neutral-400 outline-none transition focus:bg-[#FFFFE0] focus:ring-2 focus:ring-black/20">
+            <input id="sub-email" type="email" required autocomplete="email" placeholder="you@example.com" class="hard-input w-full rounded-xl bg-white px-3.5 py-2.5 font-medium text-black placeholder-neutral-400 outline-none transition focus:bg-[#FFFFE0] focus:ring-2 focus:ring-black/20">
           </div>
+
           <div>
             <label for="sub-key" class="mb-1.5 block text-xs font-extrabold uppercase tracking-wider text-black">Tag Name</label>
-            <input id="sub-key" type="text" required maxlength="64" placeholder="my-private-tag"
-                   class="hard-input w-full rounded-xl bg-white px-3.5 py-2.5 font-medium text-black placeholder-neutral-400 outline-none transition focus:bg-[#FFFFE0] focus:ring-2 focus:ring-black/20">
+            <input id="sub-key" type="text" required maxlength="64" placeholder="my-private-tag" class="hard-input w-full rounded-xl bg-white px-3.5 py-2.5 font-medium text-black placeholder-neutral-400 outline-none transition focus:bg-[#FFFFE0] focus:ring-2 focus:ring-black/20">
             <p class="mt-1.5 text-xs font-medium text-neutral-600">Need a 1-on-1 message without joining a tag? Use the direct send form on the left.</p>
           </div>
+
           <div>
             <label for="sub-pin" class="mb-1.5 block text-xs font-extrabold uppercase tracking-wider text-black">
               Creator PIN <span class="font-semibold normal-case text-neutral-500">(optional, 4 digits to lock new tag)</span>
             </label>
-            <input id="sub-pin" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="exg. 1234"
-                   class="hard-input w-full rounded-xl bg-white px-3.5 py-2.5 font-medium text-black placeholder-neutral-400 outline-none transition focus:bg-[#FFFFE0] focus:ring-2 focus:ring-black/20">
+            <input id="sub-pin" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="exg. 1234" class="hard-input w-full rounded-xl bg-white px-3.5 py-2.5 font-medium text-black placeholder-neutral-400 outline-none transition focus:bg-[#FFFFE0] focus:ring-2 focus:ring-black/20">
           </div>
-          <button type="submit"
-                  class="font-brand w-full rounded-full border-[3px] border-black bg-white px-4 py-3 text-lg font-bold uppercase tracking-wider text-black transition hover:bg-black hover:text-[#FFFC00] focus:outline-none focus-visible:ring-2 focus-visible:ring-black disabled:cursor-not-allowed disabled:opacity-50">
-          Join Tag →
+
+          <button type="submit" class="font-brand w-full rounded-full border-[3px] border-black bg-white px-4 py-3 text-lg font-bold uppercase tracking-wider text-black transition hover:bg-black hover:text-[#FFFC00] focus:outline-none focus-visible:ring-2 focus-visible:ring-black disabled:cursor-not-allowed disabled:opacity-50">
+            Join Tag →
           </button>
           <p id="subscribe-status" role="status" aria-live="polite" class="min-h-[1.25rem] text-sm font-bold"></p>
         </form>
+
         <!-- 1-Click Share Link & QR Code Box -->
         <div id="share-kit" class="mt-5 hidden rounded-xl border-[3px] border-black bg-[#FFFC00] p-4">
           <div class="flex items-center justify-between gap-2">
@@ -266,20 +266,16 @@
             <span id="share-tag-badge" class="rounded-full border-2 border-black bg-white px-2.5 py-0.5 text-xs font-extrabold">@tag</span>
           </div>
           <div class="mt-2.5 grid grid-cols-2 gap-1.5 rounded-lg border-2 border-black bg-white p-1">
-            <button type="button" id="mode-checkin-btn"
-              class="rounded-md bg-black px-2 py-1 text-[11px] font-extrabold uppercase text-[#FFFC00] transition">
+            <button type="button" id="mode-checkin-btn" class="rounded-md bg-black px-2 py-1 text-[11px] font-extrabold uppercase text-[#FFFC00] transition">
               📸 Driver Selfie QR
             </button>
-            <button type="button" id="mode-join-btn"
-              class="rounded-md bg-white px-2 py-1 text-[11px] font-extrabold uppercase text-black transition hover:bg-neutral-100">
+            <button type="button" id="mode-join-btn" class="rounded-md bg-white px-2 py-1 text-[11px] font-extrabold uppercase text-black transition hover:bg-neutral-100">
               📣 #Tag List Invite
             </button>
           </div>
           <div class="mt-2.5 flex items-center gap-2">
-            <input id="share-url-input" type="text" readonly
-                   class="w-full rounded-lg border-2 border-black bg-white px-2.5 py-1.5 text-xs font-bold text-black outline-none">
-            <button type="button" id="copy-link-btn"
-                    class="shrink-0 rounded-lg border-2 border-black bg-black px-3 py-1.5 text-xs font-extrabold uppercase text-[#FFFC00] transition hover:bg-neutral-800">
+            <input id="share-url-input" type="text" readonly class="w-full rounded-lg border-2 border-black bg-white px-2.5 py-1.5 text-xs font-bold text-black outline-none">
+            <button type="button" id="copy-link-btn" class="shrink-0 rounded-lg border-2 border-black bg-black px-3 py-1.5 text-xs font-extrabold uppercase text-[#FFFC00] transition hover:bg-neutral-800">
               Copy
             </button>
           </div>
@@ -288,28 +284,22 @@
             <div class="space-y-2">
               <p class="text-xs font-semibold leading-snug text-black">Share this QR link for 24h Uber &amp; Lyft rider selfie check-ins or private group alerts (voluntary on standard trips; follow platform guidelines).</p>
               <div class="flex flex-wrap gap-2">
-                <button type="button" id="download-qr-btn"
-                        class="rounded-lg border-2 border-black bg-white px-3 py-1.5 text-xs font-extrabold uppercase text-black transition hover:bg-black hover:text-[#FFFC00]">
+                <button type="button" id="download-qr-btn" class="rounded-lg border-2 border-black bg-white px-3 py-1.5 text-xs font-extrabold uppercase text-black transition hover:bg-black hover:text-[#FFFC00]">
                   Download QR PNG
                 </button>
-                <button type="button" id="copy-driver-msg-btn"
-                        class="rounded-lg border-2 border-black bg-black px-3 py-1.5 text-xs font-extrabold uppercase text-[#FFFC00] transition hover:bg-neutral-800">
-                  Copy Uber/Lyft Msg
-                <button type="button" id="copy-driver-msg-btn"
-                        class="rounded-lg border-2 border-black bg-black px-3 py-1.5 text-xs font-extrabold uppercase text-[#FFFC00] transition hover:bg-neutral-800">
+                <button type="button" id="copy-driver-msg-btn" class="rounded-lg border-2 border-black bg-black px-3 py-1.5 text-xs font-extrabold uppercase text-[#FFFC00] transition hover:bg-neutral-800">
                   Copy Uber/Lyft Msg
                 </button>
-                <a id="test-checkin-link" href="https://snapmail.live" target="_blank" rel="noopener noreferrer"
-                   class="rounded-lg border-2 border-black bg-white px-3 py-1.5 text-xs font-extrabold uppercase text-black transition hover:bg-black hover:text-[#FFFC00]">
+                <a id="test-checkin-link" href="https://snapmail.live" target="_blank" rel="noopener noreferrer" class="rounded-lg border-2 border-black bg-white px-3 py-1.5 text-xs font-extrabold uppercase text-black transition hover:bg-black hover:text-[#FFFC00]">
                   Test Check-In →
                 </a>
-                </button>
               </div>
             </div>
           </div>
         </div>
       </section>
     </div>
+
     <!-- Card 3: Manage Tag & Pro Controls -->
     <section id="manage-tag-card" class="hard-card mt-8 rounded-2xl bg-white p-6 sm:p-7">
       <div class="flex flex-wrap items-center justify-between gap-2">
@@ -321,13 +311,11 @@
           <p class="mt-1 text-sm font-medium text-neutral-700">Export your subscriber CSV, view live member counts, unlock unlimited 24h driver QR check-ins &amp; 5,000 white-label sends/mo.</p>
         </div>
       </div>
+
       <form id="manage-form" class="mt-5 grid gap-3 sm:grid-cols-3" novalidate>
-        <input id="mg-key" type="text" required maxlength="64" placeholder="Your @tag name"
-               class="hard-input w-full rounded-xl bg-white px-3.5 py-2.5 font-medium text-black placeholder-neutral-400 outline-none focus:bg-[#FFFFE0]">
-        <input id="mg-pin" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" required placeholder="4-digit Creator PIN"
-               class="hard-input w-full rounded-xl bg-white px-3.5 py-2.5 font-medium text-black placeholder-neutral-400 outline-none focus:bg-[#FFFFE0]">
-        <button type="submit"
-                class="font-brand w-full rounded-full border-[3px] border-black bg-black px-4 py-2.5 text-base font-bold uppercase tracking-wider text-[#FFFC00] transition hover:bg-neutral-800">
+        <input id="mg-key" type="text" required maxlength="64" placeholder="Your @tag name" class="hard-input w-full rounded-xl bg-white px-3.5 py-2.5 font-medium text-black placeholder-neutral-400 outline-none focus:bg-[#FFFFE0]">
+        <input id="mg-pin" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" required placeholder="4-digit Creator PIN" class="hard-input w-full rounded-xl bg-white px-3.5 py-2.5 font-medium text-black placeholder-neutral-400 outline-none focus:bg-[#FFFFE0]">
+        <button type="submit" class="font-brand w-full rounded-full border-[3px] border-black bg-black px-4 py-2.5 text-base font-bold uppercase tracking-wider text-[#FFFC00] transition hover:bg-neutral-800">
           Open Tag Manager
         </button>
       </form>
@@ -335,6 +323,7 @@
       <p class="mt-1 text-xs font-medium text-neutral-600">
         Lost your 4-digit PIN? Email <a href="mailto:marketing@snapmail.live?subject=Snapmail%20PIN%20Reset" class="font-bold text-black underline hover:text-neutral-700">marketing@snapmail.live</a> with your Gumroad receipt email to reset it.
       </p>
+
       <!-- Upgrade Prompt (Shown if tag is not Pro yet) -->
       <div id="pro-upsell-box" class="mt-4 hidden rounded-xl border-[3px] border-black bg-[#FFFC00] p-4 sm:p-5">
         <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
@@ -347,8 +336,7 @@
               <li>✓ Up to 5,000 white-label sends/mo (No Snapmail branding)</li>
             </ul>
           </div>
-          <a id="gumroad-upgrade-link" href="https://snapmaillive.gumroad.com/l/wdgxvo?wanted=true" target="_blank" rel="noopener"
-             class="font-brand shrink-0 rounded-full border-[3px] border-black bg-black px-5 py-3 text-center text-base font-bold uppercase tracking-wider text-[#FFFC00] transition hover:bg-neutral-800">
+          <a id="gumroad-upgrade-link" href="https://snapmaillive.gumroad.com/l/wdgxvo?wanted=true" target="_blank" rel="noopener" class="font-brand shrink-0 rounded-full border-[3px] border-black bg-black px-5 py-3 text-center text-base font-bold uppercase tracking-wider text-[#FFFC00] transition hover:bg-neutral-800">
             Upgrade – $12/mo
           </a>
         </div>
@@ -356,6 +344,7 @@
           Tip: Your tag name will pre-fill automatically in the checkout popup. Once paid, click <strong>Open Tag Manager</strong> again to unlock immediately.
         </p>
       </div>
+
       <!-- Unlocked Pro Dashboard -->
       <div id="pro-dashboard" class="mt-4 hidden space-y-4 rounded-xl border-[3px] border-black bg-[#F9F9F6] p-4 sm:p-5">
         <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-black pb-3">
@@ -365,12 +354,12 @@
           </div>
           <div class="flex flex-wrap items-center gap-2">
             <span id="pro-follower-count" class="rounded-xl border-2 border-black bg-white px-3 py-1.5 text-sm font-extrabold">0 Members</span>
-            <button type="button" id="export-csv-btn"
-                    class="rounded-xl border-2 border-black bg-black px-3.5 py-1.5 text-xs font-extrabold uppercase text-[#FFFC00] transition hover:bg-neutral-800">
+            <button type="button" id="export-csv-btn" class="rounded-xl border-2 border-black bg-black px-3.5 py-1.5 text-xs font-extrabold uppercase text-[#FFFC00] transition hover:bg-neutral-800">
               Export CSV
             </button>
           </div>
         </div>
+
         <!-- Subscriber List -->
         <div>
           <p class="mb-2 text-xs font-extrabold uppercase tracking-wider text-black">Active Tag Members</p>
@@ -378,15 +367,18 @@
         </div>
       </div>
     </section>
+
     <footer class="mt-12 space-y-1.5 text-xs font-semibold text-black/80">
       <p><a href="/blog/" class="underline font-bold">Guides &amp; Blog</a> &bull; <a href="/terms.html" class="underline font-bold">Terms &amp; Privacy</a></p>
       <p>© 2026 Snapmail. All rights reserved. Built for private groups, creators, rideshare safety check-ins, and instant alerts.</p>
       <p>Disclaimer: Snapmail is a zero-trace private messaging and safety check-in tool. Not affiliated with Uber or Lyft. Please respect recipient inboxes and follow anti-spam and platform guidelines.</p>
     </footer>
   </main>
+
   <script>
     const API_BASE = 'https://xqqoymwsamdfpozuphze.supabase.co/functions/v1/api';
     const GUMROAD_PRODUCT_URL = 'https://snapmaillive.gumroad.com/l/wdgxvo?wanted=true';
+
     const subKeyInput = document.getElementById('sub-key');
     const bcKeyInput = document.getElementById('bc-key');
     const bcToEmailInput = document.getElementById('bc-to-email');
@@ -395,9 +387,11 @@
     const shareTagBadge = document.getElementById('share-tag-badge');
     const shareUrlInput = document.getElementById('share-url-input');
     const qrContainer = document.getElementById('qr-container');
+
     let currentSubscribers = [];
     let activeProTag = '';
     let activeProPin = '';
+
     function normalizeTag(raw) {
       return String(raw || '')
         .trim()
@@ -406,11 +400,13 @@
         .replace(/\s+/g, '-')
         .slice(0, 64);
     }
+
     function escapeHtmlClient(s) {
       return String(s || '').replace(/[&<>"']/g, (c) => ({
         '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
       }[c]));
     }
+
     function formatEphemeralBody(raw) {
       const escaped = escapeHtmlClient(raw);
       const withBold = escaped.replace(
@@ -422,11 +418,13 @@
         '<a href="$1" target="_blank" rel="noopener noreferrer" class="underline font-extrabold text-black">$1</a>'
       );
     }
+
     // Handle 2-Minute / 24-Hour Ephemeral Message Viewer (?msg=...)
     const urlParams = new URLSearchParams(window.location.search);
     const msgId = (urlParams.get('msg') || '').trim();
     const initialTag = normalizeTag(urlParams.get('tag'));
     const isCheckinMode = urlParams.get('checkin') === '1' && Boolean(initialTag);
+
     if (msgId) {
       const viewer = document.getElementById('ephemeral-viewer');
       const mainGrid = document.getElementById('main-cards-grid');
@@ -439,12 +437,15 @@
       const secondsEl = document.getElementById('eph-seconds');
       const progressEl = document.getElementById('eph-progress');
       const timerPill = document.getElementById('eph-timer-pill');
+
       viewer.classList.remove('hidden');
       if (mainGrid) mainGrid.classList.add('hidden');
       if (manageCard) manageCard.classList.add('hidden');
+
       let countdownInterval = null;
       let isDestroyed = false;
       let is24HourHold = false;
+
       function destroyMessageView(reasonTitle, reasonSub) {
         if (isDestroyed) return;
         isDestroyed = true;
@@ -462,6 +463,7 @@
         if (reasonSub) destroyedSub.textContent = reasonSub;
         destroyedEl.classList.remove('hidden');
       }
+
       document.addEventListener('visibilitychange', () => {
         if (!is24HourHold && document.hidden && !contentEl.classList.contains('hidden')) {
           destroyMessageView(
@@ -470,6 +472,7 @@
           );
         }
       });
+
       (async () => {
         try {
           const res = await fetch(API_BASE, {
@@ -485,6 +488,7 @@
             );
             return;
           }
+
           const badgeMap = {
             urgent: '🚨 Urgent Private Alert',
             jobs: '🔑 Access Code / Invite',
@@ -492,23 +496,28 @@
             truck: '🔒 Zero-Trace Message',
           };
           document.getElementById('eph-badge').textContent = badgeMap[data.alertType] || '🔒 Zero-Trace Message';
+
           if (data.imageUrl) {
             document.getElementById('eph-image').src = data.imageUrl;
             document.getElementById('eph-image-wrap').classList.remove('hidden');
           }
+
           if (data.description) {
             document.getElementById('eph-body').innerHTML = formatEphemeralBody(data.description);
           } else {
             document.getElementById('eph-body').textContent = '(No text message included)';
           }
+
           if (data.ctaLabel && data.ctaUrl) {
             const ctaBtn = document.getElementById('eph-cta-btn');
             ctaBtn.textContent = data.ctaLabel;
             ctaBtn.href = data.ctaUrl;
             document.getElementById('eph-cta-wrap').classList.remove('hidden');
           }
+
           loadingEl.classList.add('hidden');
           contentEl.classList.remove('hidden');
+
           if (data.expiresAt) {
             is24HourHold = true;
             const expDate = new Date(data.expiresAt);
@@ -516,6 +525,7 @@
             const hrsLeft = Math.floor(minsLeft / 60);
             const remMins = minsLeft % 60;
             const timeLabel = hrsLeft > 0 ? `${hrsLeft}h ${remMins}m left` : `${minsLeft}m left`;
+
             document.getElementById('eph-view-tag').textContent = 'SNAPMAIL • 24H SAFETY HOLD';
             document.getElementById('eph-timer-icon').textContent = '🛡️';
             secondsEl.textContent = timeLabel;
@@ -526,6 +536,7 @@
             let remaining = 120;
             secondsEl.textContent = `${Math.floor(remaining / 60)}:${String(remaining % 60).padStart(2, '0')}`;
             progressEl.style.width = '100%';
+
             countdownInterval = setInterval(() => {
               remaining -= 1;
               if (remaining <= 0) {
@@ -548,6 +559,7 @@
         }
       })();
     }
+
     let shareMode = 'checkin';
     function updateShareKit(rawTag) {
       const slug = normalizeTag(rawTag);
@@ -575,18 +587,21 @@
         });
       }
     }
+
     document.getElementById('mode-checkin-btn').addEventListener('click', () => {
       shareMode = 'checkin';
       document.getElementById('mode-checkin-btn').className = 'rounded-md bg-black px-2 py-1 text-[11px] font-extrabold uppercase text-[#FFFC00] transition';
       document.getElementById('mode-join-btn').className = 'rounded-md bg-white px-2 py-1 text-[11px] font-extrabold uppercase text-black transition hover:bg-neutral-100';
       updateShareKit(subKeyInput.value);
     });
+
     document.getElementById('mode-join-btn').addEventListener('click', () => {
       shareMode = 'join';
       document.getElementById('mode-join-btn').className = 'rounded-md bg-black px-2 py-1 text-[11px] font-extrabold uppercase text-[#FFFC00] transition';
       document.getElementById('mode-checkin-btn').className = 'rounded-md bg-white px-2 py-1 text-[11px] font-extrabold uppercase text-black transition hover:bg-neutral-100';
       updateShareKit(subKeyInput.value);
     });
+
     function updateGumroadLink(rawTag) {
       const slug = normalizeTag(rawTag);
       const upgradeLink = document.getElementById('gumroad-upgrade-link');
@@ -597,6 +612,7 @@
         ? `${GUMROAD_PRODUCT_URL}${sep}Tag%20Name=${encodeURIComponent(slug)}`
         : GUMROAD_PRODUCT_URL;
     }
+
     // Configure Rider Selfie Check-In Mode (?tag=...&checkin=1)
     if (isCheckinMode && !msgId) {
       const subCard = document.getElementById('subscribe-card');
@@ -617,15 +633,16 @@
       document.getElementById('bc-type-wrap').classList.add('hidden');
       document.getElementById('bc-cta-row').classList.add('hidden');
       const extrasDetails = document.getElementById('bc-extras-details');
-      extrasDetails.open = true;
-      document.getElementById('bc-extras-summary').textContent = '📸 Your Live Selfie Attachment (Required)';
+      extrasDetails.classList.add('hidden');
       const fileInput = document.getElementById('bc-image-file');
+      fileInput.setAttribute('accept', 'image/*');
       fileInput.setAttribute('capture', 'user');
       document.getElementById('bc-desc-label').innerHTML = 'Optional Note <span class="font-semibold normal-case text-neutral-500">(e.g. pickup spot or name)</span>';
       document.getElementById('bc-desc').placeholder = 'e.g. Waiting by the main entrance in a blue jacket';
       document.getElementById('bc-safety-text').innerHTML = `I confirm this is a live selfie taken on the spot for <strong>@${escapeHtmlClient(initialTag)}</strong> and understand it will auto-delete after 24 hours.`;
       document.getElementById('bc-submit-btn').textContent = 'Send 24h Safety Check-In →';
     }
+
     // Auto-fill tag from URL (?tag=...)
     if (initialTag) {
       subKeyInput.value = initialTag;
@@ -634,13 +651,16 @@
       updateShareKit(initialTag);
       updateGumroadLink(initialTag);
     }
+
     subKeyInput.addEventListener('input', (e) => {
       updateShareKit(e.target.value);
       if (!mgKeyInput.value) updateGumroadLink(e.target.value);
     });
+
     mgKeyInput.addEventListener('input', (e) => {
       updateGumroadLink(e.target.value);
     });
+
     document.getElementById('copy-link-btn').addEventListener('click', async () => {
       const btn = document.getElementById('copy-link-btn');
       try {
@@ -654,6 +674,7 @@
         setTimeout(() => { btn.textContent = 'Copy'; }, 1800);
       }
     });
+
     document.getElementById('copy-driver-msg-btn').addEventListener('click', async () => {
       const btn = document.getElementById('copy-driver-msg-btn');
       const link = shareUrlInput.value;
@@ -671,6 +692,7 @@
       btn.textContent = 'Copied Msg!';
       setTimeout(() => { btn.textContent = 'Copy Uber/Lyft Msg'; }, 2000);
     });
+
     document.getElementById('download-qr-btn').addEventListener('click', () => {
       const slug = normalizeTag(subKeyInput.value) || 'snapmail';
       const canvas = qrContainer.querySelector('canvas');
@@ -684,6 +706,7 @@
       link.click();
       document.body.removeChild(link);
     });
+
     async function post(url, payload) {
       const res = await fetch(url, {
         method: 'POST',
@@ -696,6 +719,7 @@
       if (!res.ok) throw new Error(data.error || 'Something went wrong. Try again.');
       return data;
     }
+
     function wire(formId, statusId, url, getPayload, busyText, onSuccess) {
       const form = document.getElementById(formId);
       const status = document.getElementById(statusId);
@@ -723,6 +747,7 @@
         }
       });
     }
+
     wire('subscribe-form', 'subscribe-status', API_BASE,
       () => ({
         action: 'subscribe',
@@ -736,6 +761,7 @@
         document.getElementById('sub-email').value = '';
       }
     );
+
     wire('broadcast-form', 'broadcast-status', API_BASE,
       () => isCheckinMode
         ? ({
@@ -765,10 +791,10 @@
         document.getElementById('bc-cta-text').value = '';
         document.getElementById('bc-cta-url').value = '';
         document.getElementById('bc-safety').checked = false;
-        const upStatus = document.getElementById('bc-upload-status');
-        if (upStatus) { upStatus.textContent = ''; upStatus.classList.add('hidden'); }
+        setUploadStatus('');
       }
     );
+
     function renderSubscriberList() {
       const listEl = document.getElementById('pro-subscriber-list');
       const countEl = document.getElementById('pro-follower-count');
@@ -780,8 +806,7 @@
       listEl.innerHTML = currentSubscribers.map((email) => `
         <div class="flex items-center justify-between gap-2 rounded-lg border border-neutral-200 px-2.5 py-1.5">
           <span class="truncate font-semibold text-black">${email}</span>
-          <button type="button" data-remove-email="${email}"
-                  class="shrink-0 rounded-md border border-black bg-red-100 px-2 py-0.5 text-xs font-extrabold text-red-700 hover:bg-red-600 hover:text-white">
+          <button type="button" data-remove-email="${email}" class="shrink-0 rounded-md border border-black bg-red-100 px-2 py-0.5 text-xs font-extrabold text-red-700 hover:bg-red-600 hover:text-white">
             Remove
           </button>
         </div>
@@ -808,6 +833,7 @@
         });
       });
     }
+
     wire('manage-form', 'manage-status', API_BASE,
       () => ({
         action: 'manage',
@@ -834,6 +860,7 @@
         renderSubscriberList();
       }
     );
+
     document.getElementById('export-csv-btn').addEventListener('click', () => {
       if (!currentSubscribers.length) {
         alert('No tag members to export yet.');
@@ -850,9 +877,21 @@
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
     });
+
     const flyerFileInput = document.getElementById('bc-image-file');
     const flyerUrlInput = document.getElementById('bc-image');
     const flyerStatus = document.getElementById('bc-upload-status');
+    const checkinStatus = document.getElementById('checkin-upload-status');
+    function setUploadStatus(msg) {
+      if (flyerStatus) {
+        flyerStatus.textContent = msg;
+        flyerStatus.classList.toggle('hidden', !msg);
+      }
+      if (checkinStatus) {
+        checkinStatus.textContent = msg;
+        checkinStatus.classList.toggle('hidden', !msg);
+      }
+    }
     if (flyerFileInput && flyerUrlInput) {
       flyerFileInput.addEventListener('change', async (e) => {
         const file = e.target.files?.[0];
@@ -862,8 +901,7 @@
           flyerFileInput.value = '';
           return;
         }
-        flyerStatus.textContent = isCheckinMode ? 'Uploading brightly lit selfie...' : 'Uploading image...';
-        flyerStatus.classList.remove('hidden');
+        setUploadStatus(isCheckinMode ? 'Uploading brightly lit selfie...' : 'Uploading image...');
         const ext = file.name.split('.').pop().toLowerCase().replace(/[^a-z0-9]/g, '') || 'png';
         const fileName = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
         const baseStorageUrl = ['https://', 'xqqoymwsamdfpozuphze', '.supabase.co/storage/v1/object'].join('');
@@ -888,9 +926,9 @@
             throw new Error(errData.message || `HTTP ${res.status}`);
           }
           flyerUrlInput.value = `${baseStorageUrl}/public/flyers/${fileName}`;
-          flyerStatus.textContent = isCheckinMode ? '✓ Brightly lit selfie ready to send!' : '✓ Image uploaded and ready to send!';
+          setUploadStatus(isCheckinMode ? '✓ Brightly lit selfie ready to send!' : '✓ Image uploaded and ready to send!');
         } catch (err) {
-          flyerStatus.textContent = `Upload failed: ${err.message}`;
+          setUploadStatus(`Upload failed: ${err.message}`);
         }
       });
     }
