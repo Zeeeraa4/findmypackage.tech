@@ -696,17 +696,21 @@
           setUploadStatus('Uploading live selfie...');
           const fileName = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}.jpg`;
           const baseStorageUrl = ['https://', 'xqqoymwsamdfpozuphze', '.supabase.co/storage/v1/object'].join('');
-          const sbKey = 'sb_publishable_bRg7a-zt0lrzD_DbcJp4Nw_WoD2PDJ9';
+          const sbKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InhxcW95bXdzYW1kZnBvenVwaHplIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTM4MjcyNjAsImV4cCI6MjEwOTQwMzI2MH0.1bNqjIe6kfDWG5T-VXMsM9Y4SGALgjb2S1gIwUDzOUk';
           try {
             const res = await fetch(`${baseStorageUrl}/flyers/${fileName}`, {
               method: 'POST',
-              headers: { 'apikey': sbKey, 'Content-Type': 'image/jpeg' },
+              headers: {
+                'apikey': sbKey,
+                'Authorization': `Bearer ${sbKey}`,
+                'Content-Type': 'image/jpeg'
+              },
               body: blob
             });
             if (!res.ok) {
-            const errData = await res.json().catch(() => ({}));
-            throw new Error(errData.message || `HTTP ${res.status}`);
-          }
+              const errData = await res.json().catch(() => ({}));
+              throw new Error(errData.message || `HTTP ${res.status}`);
+            }
             document.getElementById('bc-image').value = `${baseStorageUrl}/public/flyers/${fileName}`;
             setUploadStatus('✓ Brightly lit live selfie ready to send!');
           } catch (err) {
