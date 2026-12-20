@@ -140,9 +140,19 @@
           <p class="text-sm font-bold leading-snug text-black">
             ☀️ Step into good lighting and take a clear, brightly lit live selfie on the spot. Your photo is sent privately to your driver and <strong>permanently self-destructs after 24 hours</strong>.
           </p>
-          <label for="bc-image-file" class="font-brand mt-1 flex w-full cursor-pointer items-center justify-center gap-2 rounded-full border-[3px] border-black bg-black px-4 py-3 text-base font-bold uppercase tracking-wider text-[#FFFC00] transition hover:bg-neutral-800">
-            📸 Take Brightly Lit Selfie Now
-          </label>
+          <div id="live-camera-box" class="mt-2 space-y-2">
+            <video id="selfie-video" autoplay playsinline muted class="hidden w-full rounded-xl border-[3px] border-black bg-black object-cover" style="max-height: 280px; transform: scaleX(-1);"></video>
+            <canvas id="selfie-canvas" class="hidden"></canvas>
+            <img id="selfie-preview" src="" alt="Live selfie preview" class="hidden w-full rounded-xl border-[3px] border-black bg-black object-cover" style="max-height: 280px;">
+            <button type="button" id="start-camera-btn"
+              class="font-brand flex w-full cursor-pointer items-center justify-center gap-2 rounded-full border-[3px] border-black bg-black px-4 py-3 text-base font-bold uppercase tracking-wider text-[#FFFC00] transition hover:bg-neutral-800">
+              📸 Open Live Camera
+            </button>
+            <button type="button" id="snap-selfie-btn"
+              class="font-brand hidden w-full cursor-pointer items-center justify-center gap-2 rounded-full border-[3px] border-black bg-emerald-600 px-4 py-3 text-base font-bold uppercase tracking-wider text-white transition hover:bg-emerald-700">
+              ✅ Snap Live Selfie Now
+            </button>
+          </div>
           <p id="checkin-upload-status" class="hidden text-center text-xs font-extrabold text-black"></p>
           <p class="text-[11px] font-semibold leading-snug text-black/80">
             For voluntary late-night safety check-ins and private/direct ride bookings. Always follow Uber &amp; Lyft Community Guidelines.
@@ -174,7 +184,7 @@
             <label for="bc-type" class="mb-1.5 block text-xs font-extrabold uppercase tracking-wider text-black">Message Category</label>
             <select id="bc-type" class="hard-input w-full rounded-xl bg-white px-3.5 py-2.5 font-semibold text-black outline-none transition focus:bg-[#FFFFE0] focus:ring-2 focus:ring-black/20">
               <option value="truck">🔒 Zero-Trace Message</option>
-              <option value="sticker">📣 Private Update</option>
+              <option value="sticker">📢 Private Update</option>
               <option value="urgent">🚨 Urgent Private Alert</option>
               <option value="jobs">🔑 Access Code / Invite</option>
             </select>
@@ -239,7 +249,6 @@
             <label for="sub-email" class="mb-1.5 block text-xs font-extrabold uppercase tracking-wider text-black">Your Email</label>
             <input id="sub-email" type="email" required autocomplete="email" placeholder="you@example.com" class="hard-input w-full rounded-xl bg-white px-3.5 py-2.5 font-medium text-black placeholder-neutral-400 outline-none transition focus:bg-[#FFFFE0] focus:ring-2 focus:ring-black/20">
           </div>
-
           <div>
             <label for="sub-key" class="mb-1.5 block text-xs font-extrabold uppercase tracking-wider text-black">Tag Name</label>
             <input id="sub-key" type="text" required maxlength="64" placeholder="my-private-tag" class="hard-input w-full rounded-xl bg-white px-3.5 py-2.5 font-medium text-black placeholder-neutral-400 outline-none transition focus:bg-[#FFFFE0] focus:ring-2 focus:ring-black/20">
@@ -250,7 +259,7 @@
             <label for="sub-pin" class="mb-1.5 block text-xs font-extrabold uppercase tracking-wider text-black">
               Creator PIN <span class="font-semibold normal-case text-neutral-500">(optional, 4 digits to lock new tag)</span>
             </label>
-            <input id="sub-pin" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="exg. 1234" class="hard-input w-full rounded-xl bg-white px-3.5 py-2.5 font-medium text-black placeholder-neutral-400 outline-none transition focus:bg-[#FFFFE0] focus:ring-2 focus:ring-black/20">
+            <input id="sub-pin" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="e.g. 1234" class="hard-input w-full rounded-xl bg-white px-3.5 py-2.5 font-medium text-black placeholder-neutral-400 outline-none transition focus:bg-[#FFFFE0] focus:ring-2 focus:ring-black/20">
           </div>
 
           <button type="submit" class="font-brand w-full rounded-full border-[3px] border-black bg-white px-4 py-3 text-lg font-bold uppercase tracking-wider text-black transition hover:bg-black hover:text-[#FFFC00] focus:outline-none focus-visible:ring-2 focus-visible:ring-black disabled:cursor-not-allowed disabled:opacity-50">
@@ -270,7 +279,7 @@
               📸 Driver Selfie QR
             </button>
             <button type="button" id="mode-join-btn" class="rounded-md bg-white px-2 py-1 text-[11px] font-extrabold uppercase text-black transition hover:bg-neutral-100">
-              📣 #Tag List Invite
+              📢 #Tag List Invite
             </button>
           </div>
           <div class="mt-2.5 flex items-center gap-2">
@@ -378,7 +387,6 @@
   <script>
     const API_BASE = 'https://xqqoymwsamdfpozuphze.supabase.co/functions/v1/api';
     const GUMROAD_PRODUCT_URL = 'https://snapmaillive.gumroad.com/l/wdgxvo?wanted=true';
-
     const subKeyInput = document.getElementById('sub-key');
     const bcKeyInput = document.getElementById('bc-key');
     const bcToEmailInput = document.getElementById('bc-to-email');
@@ -387,7 +395,6 @@
     const shareTagBadge = document.getElementById('share-tag-badge');
     const shareUrlInput = document.getElementById('share-url-input');
     const qrContainer = document.getElementById('qr-container');
-
     let currentSubscribers = [];
     let activeProTag = '';
     let activeProPin = '';
@@ -492,7 +499,7 @@
           const badgeMap = {
             urgent: '🚨 Urgent Private Alert',
             jobs: '🔑 Access Code / Invite',
-            sticker: '📣 Private Update',
+            sticker: '📢 Private Update',
             truck: '🔒 Zero-Trace Message',
           };
           document.getElementById('eph-badge').textContent = badgeMap[data.alertType] || '🔒 Zero-Trace Message';
@@ -634,13 +641,76 @@
       document.getElementById('bc-cta-row').classList.add('hidden');
       const extrasDetails = document.getElementById('bc-extras-details');
       extrasDetails.classList.add('hidden');
-      const fileInput = document.getElementById('bc-image-file');
-      fileInput.setAttribute('accept', 'image/*');
-      fileInput.setAttribute('capture', 'user');
       document.getElementById('bc-desc-label').innerHTML = 'Optional Note <span class="font-semibold normal-case text-neutral-500">(e.g. pickup spot or name)</span>';
       document.getElementById('bc-desc').placeholder = 'e.g. Waiting by the main entrance in a blue jacket';
       document.getElementById('bc-safety-text').innerHTML = `I confirm this is a live selfie taken on the spot for <strong>@${escapeHtmlClient(initialTag)}</strong> and understand it will auto-delete after 24 hours.`;
       document.getElementById('bc-submit-btn').textContent = 'Send 24h Safety Check-In →';
+
+      let selfieStream = null;
+      const startCamBtn = document.getElementById('start-camera-btn');
+      const snapBtn = document.getElementById('snap-selfie-btn');
+      const videoEl = document.getElementById('selfie-video');
+      const canvasEl = document.getElementById('selfie-canvas');
+      const previewEl = document.getElementById('selfie-preview');
+
+      startCamBtn.addEventListener('click', async () => {
+        try {
+          previewEl.classList.add('hidden');
+          setUploadStatus('Starting front camera...');
+          selfieStream = await navigator.mediaDevices.getUserMedia({
+            video: { facingMode: 'user', width: { ideal: 720 }, height: { ideal: 720 } },
+            audio: false
+          });
+          videoEl.srcObject = selfieStream;
+          videoEl.classList.remove('hidden');
+          startCamBtn.classList.add('hidden');
+          snapBtn.classList.remove('hidden');
+          setUploadStatus('☀️ Hold steady in good lighting, then tap Snap Live Selfie Now.');
+        } catch (err) {
+          setUploadStatus('Camera access blocked. Please allow camera permission in your browser settings.');
+        }
+      });
+
+      snapBtn.addEventListener('click', () => {
+        if (!selfieStream) return;
+        const w = videoEl.videoWidth || 640;
+        const h = videoEl.videoHeight || 640;
+        canvasEl.width = w;
+        canvasEl.height = h;
+        const ctx = canvasEl.getContext('2d');
+        ctx.translate(w, 0);
+        ctx.scale(-1, 1);
+        ctx.drawImage(videoEl, 0, 0, w, h);
+
+        selfieStream.getTracks().forEach((t) => t.stop());
+        selfieStream = null;
+        videoEl.classList.add('hidden');
+        snapBtn.classList.add('hidden');
+        startCamBtn.textContent = '🔄 Retake Live Selfie';
+        startCamBtn.classList.remove('hidden');
+
+        canvasEl.toBlob(async (blob) => {
+          if (!blob) return;
+          previewEl.src = URL.createObjectURL(blob);
+          previewEl.classList.remove('hidden');
+          setUploadStatus('Uploading live selfie...');
+          const fileName = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}.jpg`;
+          const baseStorageUrl = ['https://', 'xqqoymwsamdfpozuphze', '.supabase.co/storage/v1/object'].join('');
+          const sbKey = 'sb_publishable_bRg7a-zt0lrzD_DbcJp4Nw_WoD2PDJ9';
+          try {
+            const res = await fetch(`${baseStorageUrl}/flyers/${fileName}`, {
+              method: 'POST',
+              headers: { 'apikey': sbKey, 'Content-Type': 'image/jpeg', 'x-upsert': 'true' },
+              body: blob
+            });
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            document.getElementById('bc-image').value = `${baseStorageUrl}/public/flyers/${fileName}`;
+            setUploadStatus('✓ Brightly lit live selfie ready to send!');
+          } catch (err) {
+            setUploadStatus(`Upload failed: ${err.message}`);
+          }
+        }, 'image/jpeg', 0.85);
+      });
     }
 
     // Auto-fill tag from URL (?tag=...)
@@ -792,6 +862,10 @@
         document.getElementById('bc-cta-url').value = '';
         document.getElementById('bc-safety').checked = false;
         setUploadStatus('');
+        const pEl = document.getElementById('selfie-preview');
+        const cBtn = document.getElementById('start-camera-btn');
+        if (pEl) pEl.classList.add('hidden');
+        if (cBtn) cBtn.textContent = '📸 Open Live Camera';
       }
     );
 
@@ -811,6 +885,7 @@
           </button>
         </div>
       `).join('');
+
       listEl.querySelectorAll('button[data-remove-email]').forEach((btn) => {
         btn.addEventListener('click', async () => {
           const targetEmail = btn.getAttribute('data-remove-email');
@@ -882,6 +957,7 @@
     const flyerUrlInput = document.getElementById('bc-image');
     const flyerStatus = document.getElementById('bc-upload-status');
     const checkinStatus = document.getElementById('checkin-upload-status');
+
     function setUploadStatus(msg) {
       if (flyerStatus) {
         flyerStatus.textContent = msg;
@@ -892,6 +968,7 @@
         checkinStatus.classList.toggle('hidden', !msg);
       }
     }
+
     if (flyerFileInput && flyerUrlInput) {
       flyerFileInput.addEventListener('change', async (e) => {
         const file = e.target.files?.[0];
