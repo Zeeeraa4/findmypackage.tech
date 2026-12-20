@@ -700,7 +700,7 @@
           try {
             const res = await fetch(`${baseStorageUrl}/flyers/${fileName}`, {
               method: 'POST',
-              headers: { 'apikey': sbKey, 'Content-Type': 'image/jpeg', 'x-upsert': 'true' },
+              headers: { 'apikey': sbKey, 'Content-Type': 'image/jpeg' },
               body: blob
             });
             if (!res.ok) throw new Error(`HTTP ${res.status}`);
