@@ -4,8 +4,8 @@
   <meta name="google-site-verification" content="RUI7rtBlYCV0kzdCwJJfeJ8ueKSg_NOVIK5Mqzm43T4" />
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Snapmail – Uber &amp; Lyft Driver Safety &amp; 2m Disappearing Emails</title>
-  <meta name="description" content="Uber &amp; Lyft driver safety QR check-ins (24h auto-delete) and 2-minute disappearing emails—zero login.">
+  <title>Snapmail – 5-Second Live Client Check-Ins &amp; 2m Disappearing Emails</title>
+  <meta name="description" content="5-Second Live Client Check-Ins (24h auto-delete) and 2-minute disappearing emails—zero login.">
   <meta property="og:site_name" content="Snapmail">
   <meta name="application-name" content="Snapmail">
   <link rel="canonical" href="https://snapmail.live">
@@ -14,16 +14,16 @@
     "@context": "https://schema.org",
     "@type": "WebSite",
     "name": "Snapmail",
-    "alternateName": ["Snapmail Live", "Snapmail Driver Safety", "snapmail.live"],
-    "description": "Snapmail for Uber and Lyft driver safety: 24-hour auto-deleting QR rider selfie check-ins and 2-minute disappearing emails with zero login.",
+    "alternateName": ["Snapmail Live", "Snapmail Pre-Visit Safety", "snapmail.live"],
+    "description": "Pre-visit live selfie check-ins for mobile professionals and drivers (24-hour auto-delete)",
     "url": "https://snapmail.live"
   }
   </script>
   <!-- Open Graph / Social Link Preview -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://snapmail.live/">
-  <meta property="og:title" content="Snapmail for Uber &amp; Lyft Driver Safety – 24h Selfie Check-Ins &amp; 2m Disappearing Emails">
-  <meta property="og:description" content="Share a QR tag or 1-tap link for brightly lit rider selfie check-ins that auto-delete in 24 hours—plus 2-minute disappearing emails with zero login.">
+  <meta property="og:title" content="Snapmail – 5-Second Live Client Check-Ins &amp; 2m Disappearing Emails">
+  <meta property="og:description" content="Pre-visit live selfie check-ins for mobile professionals and drivers (24-hour auto-delete) and 2-minute disappearing emails with zero login.">
   <!-- Favicon matching the Snapmail envelope logo -->
   <link rel="icon" type="image/png" href="/favicon.png">
   <link rel="apple-touch-icon" href="/favicon.png">
@@ -62,14 +62,14 @@
         </span>
       </div>
       <p class="mt-4 text-base font-semibold leading-relaxed text-black/90 sm:text-lg">
-        Uber &amp; Lyft driver safety check-ins &amp; 2-minute disappearing emails. Share a QR tag for 24h rider selfies—zero login.
+        Pre-visit live selfie check-ins for mobile professionals &amp;, Zero ID upload, Auto-deletes in 24 hours.
       </p>
       <div class="mt-4 flex flex-wrap gap-2">
         <span class="rounded-full border-2 border-black bg-white px-3 py-1 text-xs font-extrabold uppercase tracking-wide">2m Self-Destruct Viewer</span>
         <span class="rounded-full border-2 border-black bg-white px-3 py-1 text-xs font-extrabold uppercase tracking-wide">Zero Login or Setup</span>
         <span class="rounded-full border-2 border-black bg-white px-3 py-1 text-xs font-extrabold uppercase tracking-wide">Zero-Trace Delivery</span>
         <a href="#subscribe-form" id="driver-safety-pill" class="rounded-full border-2 border-black bg-white px-3 py-1 text-xs font-extrabold uppercase tracking-wide transition hover:bg-black hover:text-[#FFFC00]">
-          🛡️ Uber &amp; Lyft Driver Safety
+          🛡️ Mobile Pro &amp; Driver Check-Ins
         </a>
       </div>
     </header>
@@ -136,9 +136,9 @@
 
         <!-- Rider Safety Selfie Check-In Prompt (Shown only when ?tag=...&checkin=1) -->
         <div id="rider-checkin-banner" class="mt-4 hidden space-y-2.5 rounded-xl border-[3px] border-black bg-[#FFFC00] p-4">
-          <p class="text-xs font-black uppercase tracking-wider text-black">🛡️ Driver Pickup Safety Check-In • <span id="checkin-tag-label">@driver</span></p>
+          <p class="text-xs font-black uppercase tracking-wider text-black">🛡️ Pre-Visit Identity Check-In • <span id="checkin-tag-label">@driver</span></p>
           <p class="text-sm font-bold leading-snug text-black">
-            ☀️ Step into good lighting and take a clear, brightly lit live selfie on the spot. Your photo is sent privately to your driver and <strong>permanently self-destructs after 24 hours</strong>.
+            ☀️ Step into good lighting and take a clear, brightly lit live selfie on the spot. Your photo is sent privately to your host / provider and <strong>permanently self-destructs after 24 hours</strong>.
           </p>
           <div id="live-camera-box" class="mt-2 space-y-2">
             <video id="selfie-video" autoplay playsinline muted class="hidden w-full rounded-xl border-[3px] border-black bg-black object-cover" style="max-height: 280px; transform: scaleX(-1);"></video>
@@ -155,7 +155,7 @@
           </div>
           <p id="checkin-upload-status" class="hidden text-center text-xs font-extrabold text-black"></p>
           <p class="text-[11px] font-semibold leading-snug text-black/80">
-            For voluntary late-night safety check-ins and private/direct ride bookings. Always follow Uber &amp; Lyft Community Guidelines.
+            Zero-trace appointment verification. No app or ID upload required; photos self-destruct automatically after 24 hours.
           </p>
         </div>
 
@@ -242,7 +242,7 @@
       <!-- Card 2: subscribe / claim tag channel -->
       <section id="subscribe-card" class="hard-card rounded-2xl bg-white p-6 sm:p-7">
         <h2 class="font-brand text-2xl font-bold uppercase tracking-tight text-black">Join or Create a #Tag</h2>
-        <p class="mt-1 text-sm font-medium text-neutral-700">Join a private #tag channel or claim a new #tag for group blasts &amp; driver QR check-ins.</p>
+        <p class="mt-1 text-sm font-medium text-neutral-700">Join a private #tag channel or claim a new #tag for group blasts &amp; live check-in QR codes.</p>
 
         <form id="subscribe-form" class="mt-6 space-y-4" novalidate>
           <div>
@@ -271,12 +271,12 @@
         <!-- 1-Click Share Link & QR Code Box -->
         <div id="share-kit" class="mt-5 hidden rounded-xl border-[3px] border-black bg-[#FFFC00] p-4">
           <div class="flex items-center justify-between gap-2">
-            <span class="text-xs font-extrabold uppercase tracking-wider text-black">Share Your Tag / Driver QR</span>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-black">Share Your Tag / Check-In QR</span>
             <span id="share-tag-badge" class="rounded-full border-2 border-black bg-white px-2.5 py-0.5 text-xs font-extrabold">@tag</span>
           </div>
           <div class="mt-2.5 grid grid-cols-2 gap-1.5 rounded-lg border-2 border-black bg-white p-1">
             <button type="button" id="mode-checkin-btn" class="rounded-md bg-black px-2 py-1 text-[11px] font-extrabold uppercase text-[#FFFC00] transition">
-              📸 Driver Selfie QR
+              📸 Live Check-In QR
             </button>
             <button type="button" id="mode-join-btn" class="rounded-md bg-white px-2 py-1 text-[11px] font-extrabold uppercase text-black transition hover:bg-neutral-100">
               📢 #Tag List Invite
@@ -291,13 +291,13 @@
           <div class="mt-3 flex items-center gap-4">
             <div id="qr-container" class="shrink-0 rounded-lg border-2 border-black bg-white p-1.5"></div>
             <div class="space-y-2">
-              <p class="text-xs font-semibold leading-snug text-black">Share this QR link for 24h Uber &amp; Lyft rider selfie check-ins or private group alerts (voluntary on standard trips; follow platform guidelines).</p>
+              <p class="text-xs font-semibold leading-snug text-black">Share this QR link for 24h pre-visit client &amp; rider selfie check-ins or private group alerts (no app or ID upload required).</p>
               <div class="flex flex-wrap gap-2">
                 <button type="button" id="download-qr-btn" class="rounded-lg border-2 border-black bg-white px-3 py-1.5 text-xs font-extrabold uppercase text-black transition hover:bg-black hover:text-[#FFFC00]">
                   Download QR PNG
                 </button>
                 <button type="button" id="copy-driver-msg-btn" class="rounded-lg border-2 border-black bg-black px-3 py-1.5 text-xs font-extrabold uppercase text-[#FFFC00] transition hover:bg-neutral-800">
-                  Copy Uber/Lyft Msg
+                  Copy Client Msg
                 </button>
                 <a id="test-checkin-link" href="https://snapmail.live" target="_blank" rel="noopener noreferrer" class="rounded-lg border-2 border-black bg-white px-3 py-1.5 text-xs font-extrabold uppercase text-black transition hover:bg-black hover:text-[#FFFC00]">
                   Test Check-In →
@@ -317,7 +317,7 @@
             <h2 class="font-brand text-2xl font-bold uppercase tracking-tight text-black">Manage Your Tag</h2>
             <span class="rounded-full border-2 border-black bg-[#FFFC00] px-2.5 py-0.5 text-xs font-extrabold uppercase">Pro • $12/mo</span>
           </div>
-          <p class="mt-1 text-sm font-medium text-neutral-700">Export your subscriber CSV, view live member counts, unlock unlimited 24h driver QR check-ins &amp; 5,000 white-label sends/mo.</p>
+          <p class="mt-1 text-sm font-medium text-neutral-700">Export your subscriber CSV, view live member counts, unlock unlimited 24h live check-ins &amp; 5,000 white-label sends/mo.</p>
         </div>
       </div>
 
@@ -339,7 +339,7 @@
           <div>
             <h3 class="font-brand text-xl font-bold uppercase text-black">Upgrade <span id="upsell-tag-name">@tag</span> to Snapmail Pro</h3>
             <ul class="mt-1.5 space-y-1 text-xs font-bold text-black/90">
-              <li>✓ Unlimited 24-hour Uber &amp; Lyft QR Rider Selfie Check-Ins</li>
+              <li>✓ Unlimited 24-hour Live Client &amp; Rider Selfie Check-Ins</li>
               <li>✓ View exact member count &amp; download 1-click CSV exports</li>
               <li>✓ Manually remove individual tag members anytime</li>
               <li>✓ Up to 5,000 white-label sends/mo (No Snapmail branding)</li>
@@ -379,7 +379,7 @@
 
     <footer class="mt-12 space-y-1.5 text-xs font-semibold text-black/80">
       <p><a href="/blog/" class="underline font-bold">Guides &amp; Blog</a> &bull; <a href="/terms.html" class="underline font-bold">Terms &amp; Privacy</a></p>
-      <p>© 2026 Snapmail. All rights reserved. Built for private groups, creators, rideshare safety check-ins, and instant alerts.</p>
+      <p>© 2026 Snapmail. All rights reserved. Built for private groups, creators, live client &amp; rider selfie check-ins, and instant alerts.</p>
       <p>Disclaimer: Snapmail is a zero-trace private messaging and safety check-in tool. Not affiliated with Uber or Lyft. Please respect recipient inboxes and follow anti-spam and platform guidelines.</p>
     </footer>
   </main>
@@ -631,7 +631,7 @@
         mainGrid.classList.remove('md:grid-cols-2');
         mainGrid.classList.add('max-w-xl', 'mx-auto');
       }
-      document.getElementById('send-card-title').textContent = 'Driver Pickup Safety Check-In';
+      document.getElementById('send-card-title').textContent = 'Pre-Visit Identity Check-In';
       document.getElementById('send-card-sub').textContent = `Snap a brightly lit live selfie for @${initialTag}. Auto-deletes after 24 hours.`;
       document.getElementById('checkin-tag-label').textContent = `@${initialTag}`;
       document.getElementById('rider-checkin-banner').classList.remove('hidden');
@@ -644,7 +644,7 @@
       document.getElementById('bc-desc-label').innerHTML = 'Optional Note <span class="font-semibold normal-case text-neutral-500">(e.g. pickup spot or name)</span>';
       document.getElementById('bc-desc').placeholder = 'e.g. Waiting by the main entrance in a blue jacket';
       document.getElementById('bc-safety-text').innerHTML = `I confirm this is a live selfie taken on the spot for <strong>@${escapeHtmlClient(initialTag)}</strong> and understand it will auto-delete after 24 hours.`;
-      document.getElementById('bc-submit-btn').textContent = 'Send 24h Safety Check-In →';
+      document.getElementById('bc-submit-btn').textContent = 'Complete 24h Check-In →';
 
       let selfieStream = null;
       const startCamBtn = document.getElementById('start-camera-btn');
@@ -755,7 +755,7 @@
     document.getElementById('copy-driver-msg-btn').addEventListener('click', async () => {
       const btn = document.getElementById('copy-driver-msg-btn');
       const link = shareUrlInput.value;
-      const msg = `Hi! Since Uber/Lyft doesn't show rider photos, I offer an optional 5-second safety check-in for late-night pickups: ${link} – No app or login needed, auto-deletes in 24h. Totally optional!`;
+      const msg = `Hi! Ahead of our appointment, please complete our quick 5-second Snapmail live check-in (no app or ID upload needed, and the photo permanently auto-deletes after 24 hours): ${link}`;
       try {
         await navigator.clipboard.writeText(msg);
       } catch (_) {
@@ -767,7 +767,7 @@
         document.body.removeChild(ta);
       }
       btn.textContent = 'Copied Msg!';
-      setTimeout(() => { btn.textContent = 'Copy Uber/Lyft Msg'; }, 2000);
+      setTimeout(() => { btn.textContent = 'Copy Client Msg'; }, 2000);
     });
 
     document.getElementById('download-qr-btn').addEventListener('click', () => {
